@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시가총액 상위 30위는 얼마나 바뀌었나</title>
+<style>
+:root{color-scheme:light;--ink:#152631;--muted:#53626b;--paper:#f5f7f7;--line:#d9e1e4;--up:#176455;--down:#98442a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:42px 24px 56px}
+header,section{margin-bottom:28px}h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.06em;line-height:1.15;margin:10px 0 16px}h2{font-size:clamp(22px,3vw,31px);letter-spacing:-.035em;margin:0 0 12px}p{margin:0 0 12px}.meta,.note{color:var(--muted)}.meta{font-weight:650}.summary{font-size:1.16rem;max-width:790px}.card{padding:24px;background:white;border:1px solid var(--line);border-radius:15px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 16px}.stat{padding:16px;background:#edf4f1;border-radius:10px}.stat strong{display:block;font-size:clamp(26px,4vw,42px);line-height:1.1}.stat span{font-size:.92rem}.split{display:flex;overflow:hidden;border-radius:7px;height:12px;margin:12px 0 8px}.split span:first-child{width:66.6667%;background:var(--up)}.split span:last-child{flex:1;background:#db9b70}.legend{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;color:var(--muted)}.tables{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}caption{text-align:left;font-size:1.14rem;font-weight:750;margin-bottom:8px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:#324b58;font-size:.83rem}td.num,th.num{text-align:right;white-space:nowrap}td.up{color:var(--up)}td.down{color:var(--down)}.sector-bar{display:inline-block;width:clamp(42px,15vw,140px);height:7px;vertical-align:middle;margin-left:7px;background:#e2ece9;border-radius:4px}.sector-bar span{display:block;height:100%;border-radius:4px;background:#3b8174}.note{font-size:.9rem;margin-top:14px}nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:#15594e;text-underline-offset:3px}button{font:inherit;background:white;color:var(--ink);border:1px solid #7e9298;border-radius:7px;padding:6px 12px;cursor:pointer}header .headrow{display:flex;align-items:center;justify-content:space-between;gap:12px}strong{font-weight:750}
+@media(max-width:780px){main{padding:24px 14px}.tables{grid-template-columns:1fr}.card{padding:16px}.sector-bar{display:none}}
+@media print{body{background:white}main{padding:0}nav,button{display:none}.card{border:0;padding:0}tr,.stats{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body><main>
+<header>
+  <div class="headrow"><div class="meta">코스피·코스닥 · 2024.03.27–2026.09.02</div><button type="button" onclick="window.print()">인쇄</button></div>
+  <h1>시가총액 상위 30위는 얼마나 바뀌었나</h1>
+  <p class="summary"><strong>상위 30개 중 20개가 자리를 유지했고, 10개가 교체됐다.</strong> 새로 진입한 종목 중 전기장비가 3개로 가장 많았고, 이탈 종목 중에서는 화학이 3개로 가장 많았다.</p>
+  <nav aria-label="보고서 목차"><a href="#turnover">상위 30위 교체</a><a href="#stocks">진입·이탈 종목</a><a href="#sectors">업종별 순위 이동</a><a href="#method">분석 기준</a></nav>
+</header>
+<section class="card" id="turnover">
+  <h2>상위 30위 교체</h2>
+  <div class="stats">
+    <div class="stat"><strong>20개</strong><span>두 시점 모두 상위 30위</span></div>
+    <div class="stat"><strong>10개</strong><span>상위 30위 진입</span></div>
+    <div class="stat"><strong>10개</strong><span>상위 30위 이탈</span></div>
+  </div>
+  <div class="split" role="img" aria-label="상위 30개 중 20개 잔류, 10개 교체"><span></span><span></span></div>
+  <div class="legend"><span>잔류 66.7%</span><span>교체 33.3%</span></div>
+  <p class="note">진입·이탈한 20개 종목은 모두 두 날짜의 KRX 시세 자료에 포함됐다.</p>
+</section>
+<section class="card" id="stocks">
+  <h2>어떤 종목이 들어오고 빠졌나</h2>
+  <div class="tables">
+    <div class="scroll"><table>
+      <caption>상위 30위 진입</caption>
+      <thead><tr><th scope="col">종목</th><th scope="col">업종</th><th scope="col" class="num">시작 → 종료</th><th scope="col" class="num">변화</th></tr></thead>
+      <tbody>
+        <tr><td>SK스퀘어</td><td>반도체와반도체장비</td><td class="num">41 → 4</td><td class="num up">+37</td></tr>
+        <tr><td>삼성전기</td><td>전자장비와기기</td><td class="num">39 → 5</td><td class="num up">+34</td></tr>
+        <tr><td>한화에어로스페이스</td><td>우주항공과국방</td><td class="num">37 → 12</td><td class="num up">+25</td></tr>
+        <tr><td>두산에너빌리티</td><td>기계</td><td class="num">38 → 14</td><td class="num up">+24</td></tr>
+        <tr><td>HD현대중공업</td><td>조선</td><td class="num">44 → 16</td><td class="num up">+28</td></tr>
+        <tr><td>LS ELECTRIC</td><td>전기장비</td><td class="num">117 → 24</td><td class="num up">+93</td></tr>
+        <tr><td>효성중공업</td><td>전기장비</td><td class="num">133 → 27</td><td class="num up">+106</td></tr>
+        <tr><td>HD현대일렉트릭</td><td>전기장비</td><td class="num">63 → 28</td><td class="num up">+35</td></tr>
+        <tr><td>우리금융지주</td><td>은행</td><td class="num">42 → 29</td><td class="num up">+13</td></tr>
+        <tr><td>고려아연</td><td>비철금속</td><td class="num">47 → 30</td><td class="num up">+17</td></tr>
+      </tbody>
+    </table></div>
+    <div class="scroll"><table>
+      <caption>상위 30위 이탈</caption>
+      <thead><tr><th scope="col">종목</th><th scope="col">업종</th><th scope="col" class="num">시작 → 종료</th><th scope="col" class="num">변화</th></tr></thead>
+      <tbody>
+        <tr><td>메리츠금융지주</td><td>증권</td><td class="num">23 → 34</td><td class="num down">−11</td></tr>
+        <tr><td>한국전력</td><td>전기유틸리티</td><td class="num">27 → 37</td><td class="num down">−10</td></tr>
+        <tr><td>LG화학</td><td>화학</td><td class="num">11 → 40</td><td class="num down">−29</td></tr>
+        <tr><td>LG</td><td>복합기업</td><td class="num">28 → 45</td><td class="num down">−17</td></tr>
+        <tr><td>포스코퓨처엠</td><td>화학</td><td class="num">18 → 51</td><td class="num down">−33</td></tr>
+        <tr><td>카카오</td><td>양방향미디어와서비스</td><td class="num">17 → 52</td><td class="num down">−35</td></tr>
+        <tr><td>에코프로</td><td>화학</td><td class="num">21 → 63</td><td class="num down">−42</td></tr>
+        <tr><td>에코프로비엠</td><td>전기제품</td><td class="num">14 → 67</td><td class="num down">−53</td></tr>
+        <tr><td>카카오뱅크</td><td>은행</td><td class="num">30 → 68</td><td class="num down">−38</td></tr>
+        <tr><td>HLB</td><td>건강관리장비와용품</td><td class="num">26 → 119</td><td class="num down">−93</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="note">진입 종목 중 순위 상승 폭이 가장 컸던 곳은 효성중공업(+106계단), 이탈 종목 중 하락 폭이 가장 컸던 곳은 HLB(−93계단)였다.</p>
+</section>
+<section class="card" id="sectors">
+  <h2>업종별 순위 이동의 크기</h2>
+  <p>비교 종목이 15개 이상인 표의 업종 중 <strong>생명과학도구및서비스</strong>의 절대 이동 중앙값이 554계단으로 가장 컸다. <strong>방송과엔터테인먼트</strong>는 순위 변화 중앙값이 368계단 하락이었다.</p>
+  <div class="scroll"><table>
+    <caption>절대 순위 이동 중앙값 상위 10개 업종</caption>
+    <thead><tr><th scope="col">업종</th><th scope="col" class="num">비교 종목</th><th scope="col" class="num">순위 변화 중앙값</th><th scope="col" class="num">절대 이동 중앙값</th><th scope="col" class="num">상위 30위 종목 수</th></tr></thead>
+    <tbody>
+      <tr><td>출판</td><td class="num">7</td><td class="num down">−355</td><td class="num">594<span class="sector-bar" aria-hidden="true"><span style="width:100%"></span></span></td><td class="num">0 → 0</td></tr>
+      <tr><td>생명과학도구및서비스</td><td class="num">28</td><td class="num down">−273.5</td><td class="num">554<span class="sector-bar" aria-hidden="true"><span style="width:93.3%"></span></span></td><td class="num">0 → 0</td></tr>
+      <tr><td>다각화된소비자서비스</td><td class="num">1</td><td class="num up">+485</td><td class="num">485<span class="sector-bar" aria-hidden="true"><span style="width:81.6%"></span></span></td><td class="num">0 → 0</td></tr>
+      <tr><td>건강관리업체및서비스</td><td class="num">26</td><td class="num down">−222</td><td class="num">480.5<span class="sector-bar" aria-hidden="true"><span style="width:80.9%"></span></span></td><td class="num">0 → 0</td></tr>
+      <tr><td>전문소매</td><td class="num">4</td><td class="num down">−426</td><td class="num">426<span class="sector-bar" aria-hidden="true"><span style="width:71.7%"></span></span></td><td class="num">0 → 0</td></tr>
+      <tr><td>방송과엔터테인먼트</td><td class="num">50</td><td class="num down">−368</td><td class="num">390.5<span class="sector-bar" aria-hidden="true"><span style="width:65.7%"></span></span></td><td class="num">0 → 0</td></tr>
+      <tr><td>양방향미디어와서비스</td><td class="num">15</td><td class="num down">−35</td><td class="num">357<span class="sector-bar" aria-hidden="true"><span style="width:60.1%"></span></span></td><td class="num">2 → 1</td></tr>
+      <tr><td>문구류</td><td class="num">1</td><td class="num down">−314</td><td class="num">314<span class="sector-bar" aria-hidden="true"><span style="width:52.9%"></span></span></td><td class="num">0 → 0</td></tr>
+      <tr><td>소프트웨어</td><td class="num">65</td><td class="num down">−245</td><td class="num">314<span class="sector-bar" aria-hidden="true"><span style="width:52.9%"></span></span></td><td class="num">0 → 0</td></tr>
+      <tr><td>식품과기본식료품소매</td><td class="num">6</td><td class="num down">−27.5</td><td class="num">309.5<span class="sector-bar" aria-hidden="true"><span style="width:52.1%"></span></span></td><td class="num">0 → 0</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">순위 변화는 시작 순위에서 종료 순위를 뺀 값으로, 양수는 상승을 뜻한다. 절대 이동은 종목별 순위 변화의 절댓값을 계산한 뒤 업종별 중앙값을 구했다. 비교 종목이 적은 업종은 개별 종목의 영향이 크다.</p>
+</section>
+<section class="card" id="method">
+  <h2>분석 기준</h2>
+  <p>KRX 전종목 시세의 시가총액을 사용해 코스피·코스닥 통합 순위를 산정했다. 시작일에는 2,674개, 종료일에는 2,765개 종목이 포함됐다. 업종별 순위 변화는 두 날짜 모두 순위가 있고 업종을 확인할 수 있는 종목을 대상으로 비교했다.</p>
+  <p>순위는 다른 종목의 시가총액과 시장 내 종목 수에도 영향을 받는다. 따라서 순위 변화만으로 개별 기업의 시가총액 증감률을 알 수 없다. 이 보고서는 시작일과 종료일의 순위를 비교한다.</p>
+  <p class="note">자료 · <a href="https://data.krx.co.kr/contents/MDC/MDI/outerLoader/index.cmd?screenId=MDCSTAT015">KRX 전종목 시세</a>, 연구의 기존 업종 분류, 서버 순위 분석 결과</p>
+</section>
+</main></body></html>
