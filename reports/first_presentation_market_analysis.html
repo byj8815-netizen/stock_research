@@ -68,7 +68,18 @@ nav{position:sticky;bottom:0;background:#193b33;color:white;display:flex;align-i
 <figure><svg viewBox="0 0 965 312" style="max-height:340px" role="img" aria-label="업종별 누적 수익률 상위와 하위 5개"><line x1="480" x2="480" y1="8" y2="302"/><text x="260" y="28" text-anchor="end">전기장비</text><rect x="480.00" y="14" width="391.01" height="18" fill="#147260"/><text x="879.01" y="28" text-anchor="start">+177.73%</text><text x="260" y="58" text-anchor="end">복합기업</text><rect x="480.00" y="44" width="197.08" height="18" fill="#147260"/><text x="685.08" y="58" text-anchor="start">+89.58%</text><text x="260" y="88" text-anchor="end">손해보험</text><rect x="480.00" y="74" width="188.30" height="18" fill="#147260"/><text x="676.30" y="88" text-anchor="start">+85.59%</text><text x="260" y="118" text-anchor="end">은행</text><rect x="480.00" y="104" width="180.42" height="18" fill="#147260"/><text x="668.42" y="118" text-anchor="start">+82.01%</text><text x="260" y="148" text-anchor="end">조선</text><rect x="480.00" y="134" width="164.34" height="18" fill="#147260"/><text x="652.34" y="148" text-anchor="start">+74.70%</text><text x="260" y="178" text-anchor="end">항공사</text><rect x="418.97" y="164" width="61.03" height="18" fill="#b45134"/><text x="410.97" y="178" text-anchor="end">-27.74%</text><text x="260" y="208" text-anchor="end">자동차</text><rect x="409.14" y="194" width="70.86" height="18" fill="#b45134"/><text x="401.14" y="208" text-anchor="end">-32.21%</text><text x="260" y="238" text-anchor="end">가정용기기와용품</text><rect x="408.68" y="224" width="71.32" height="18" fill="#b45134"/><text x="400.68" y="238" text-anchor="end">-32.42%</text><text x="260" y="268" text-anchor="end">종이와목재</text><rect x="403.97" y="254" width="76.03" height="18" fill="#b45134"/><text x="395.97" y="268" text-anchor="end">-34.56%</text><text x="260" y="298" text-anchor="end">방송과엔터테인먼트</text><rect x="372.27" y="284" width="107.73" height="18" fill="#b45134"/><text x="364.27" y="298" text-anchor="end">-48.97%</text></svg><figcaption>비교 업종 41개 중 누적 주가 수익률 상위 5개와 하위 5개</figcaption></figure>
 <p>두 업종의 누적 수익률 차이는 <strong>226.70%p</strong>였다.</p>
 <footer>2024.03.27–2026.09.02. 업종 안에서 종목에 같은 비중을 주어 일간 주가 수익률을 구한 뒤 복리로 누적했다. 배당은 포함하지 않았다.</footer>
-</section><section class="slide">
+</section><section class="slide study-detail" id="sector-cumulative-method">
+<div class="kicker">공통 질문 2 · 계산 방법</div>
+<h2>업종별 누적 수익률은 어떻게 계산했나?</h2>
+<table class="method-table"><thead><tr><th>단계</th><th>계산</th></tr></thead><tbody>
+<tr><th>1. 종목별 일간 수익률</th><td>오늘 종가 ÷ 직전 거래일 종가 − 1</td></tr>
+<tr><th>2. 업종별 일간 수익률</th><td>같은 업종에서 그날 유효한 종목의 수익률을 동일 비중으로 평균</td></tr>
+<tr><th>3. 업종별 누적 수익률</th><td>매일의 (1 + 업종 일간 수익률)을 곱한 뒤 1을 뺌</td></tr>
+</tbody></table>
+<p><strong>예시</strong> · 업종 수익률이 첫날 +10%, 다음 날 −10%라면 <strong>1.10 × 0.90 − 1 = −1%</strong>다. 지수 100으로 시작하면 110을 거쳐 99가 된다.</p>
+<footer>시작일 지수는 100. 종가 누락으로 직전 거래일과 비교할 수 없거나 가격 단절로 판정된 종목·거래일은 제외했다. 매 수익률 산출일에 유효 종목이 5개 이상인 41개 업종을 비교했다. 배당은 포함하지 않았다.</footer>
+</section>
+<section class="slide">
 <div class="kicker">공통 질문 2 · 수익률 격차</div>
 <h2>후반의 업종 간 성과 격차가 더 컸다</h2>
 <div class="cols"><div><h3>최근 60거래일 수익률의 업종 간 표준편차</h3>
