@@ -28,6 +28,35 @@ thead th{background:#e7f0eb;color:#18372e}tbody tr:nth-child(even){background:#e
 nav button:focus-visible,.slide a:focus-visible{outline:3px solid #c98752;outline-offset:3px}.company-columns{gap:1.35em}.company-moves{list-style:none;padding:0;margin:0}.company-moves li{border-top:1px solid var(--line);padding:.38em 0 .44em}.company-moves li>div{display:flex;align-items:baseline;gap:.55em;flex-wrap:wrap}.company-moves strong{font-size:.92em}.company-moves span{color:var(--muted);font-size:.70em}.company-moves p{font-size:.77em;margin:.12em 0 0}.company-moves a{font-size:.95em;white-space:nowrap}
 @media(max-width:700px){.table-scroll{overflow:auto}.company-columns{gap:0}.company-moves p{font-size:.92em}}
 @media print{footer,.small,figcaption{font-size:.74em}.company-moves li{break-inside:avoid}}
+/* Presentation theme */
+:root{
+  --paper:#ffffff;--ink:#14253b;--muted:#45596f;--line:#d7e2ea;
+  --green:#087568;--light:#e6f1ef;--orange:#a63e29;
+}
+body{background:#e9eff4;font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+main{width:min(1280px,100%);background:var(--paper)}
+.slide{border-top:5px solid var(--green);padding:clamp(22px,4.1vw,58px);min-height:min(755px,calc(100vh - 60px))}
+.cover{
+  border-color:#51b9a5;color:#fff;
+  background:linear-gradient(110deg,#112338 20%,#173b49 74%,#195650);
+}
+.cover h1{letter-spacing:-.055em;margin:.25em 0 .3em}
+.cover .kicker,.cover .small{color:#c2e6df}
+.kicker{color:var(--green);font-weight:800}
+h2{font-size:clamp(29px,3.7vw,54px);word-break:keep-all;overflow-wrap:anywhere}
+h3{color:inherit}
+.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.metrics{column-gap:1.8em}.metric strong{color:var(--ink);font-variant-numeric:tabular-nums}
+thead th{background:#e9f0f6;color:var(--ink)}
+tbody tr:nth-child(even),.rank-table tbody tr:nth-child(even){background:#f4f7fa}
+.fill,.bar{border-radius:5px}.fill i{border-radius:inherit}
+footer{line-height:1.5}
+nav{background:#14253b;flex-wrap:wrap;gap:.55em;padding:9px 12px}
+nav button{border-color:#6a879b;border-radius:6px}
+nav button:not(:disabled):hover{background:#29445b}
+#page{font-size:.8em;font-variant-numeric:tabular-nums;text-align:center;min-width:5em}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.slide{padding:22px 16px}}
+@media print{main{width:100%}.slide{min-height:200mm;padding:11mm}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 </style>
 </head>
 <body><main>
