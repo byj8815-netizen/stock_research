@@ -1,6 +1,6 @@
 # 한국 주식시장 2년 반 분석
 
-**[발표 자료 바로 열기 · 22장](https://byj8815-netizen.github.io/stock_research/reports/first_presentation_market_analysis.html)**  
+**[발표 자료 바로 열기 · 23장](https://byj8815-netizen.github.io/stock_research/reports/first_presentation_market_analysis.html)**
 로그인이나 다운로드 없이 브라우저에서 열 수 있습니다. ← → 키로 슬라이드를 넘깁니다.
 
 코스피·코스닥의 2024-03-27부터 2026-09-02까지의 데이터를 사용했다. 원본 HTML 정제와 KRX를 이용한 7일 복구를 거쳐 확보한 분석 달력은 550거래일이다. 이 저장소는 연구에 사용한 파이썬 코드, 업종 연결표, HTML 화면의 소스 파일을 모은 것이다.
