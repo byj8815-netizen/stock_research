@@ -25,7 +25,7 @@ def main():
     args = parser.parse_args()
     rank.BASE = args.input
     before, after = rank.snapshot(rank.START), rank.snapshot(rank.END)
-    mapping = Path(__file__).resolve().parents[1] / "common/sectors/volume_report_sectors.csv"
+    mapping = Path(__file__).resolve().parents[1] / "preprocessing/sectors/volume_report_sectors.csv"
     sectors = {rank.code(r["code"]): r["sector"] for r in rank.read(mapping, ["code", "sector"])}
     first, last = market_shares(before, sectors), market_shares(after, sectors)
     shares = []

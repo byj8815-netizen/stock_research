@@ -39,7 +39,7 @@ def main():
     calendar = [r["date"] for r in rows(BASE / "collection_quality.csv") if r["usable"].lower() == "true"]
     if len(calendar) != 550 or sorted(set(calendar)) != calendar or not RECOVERED <= set(calendar):
         raise ValueError("Expected the verified 550-day calendar, including all seven restored dates")
-    sectors = {ticker(r["code"]): r["sector"] for r in rows(Path(__file__).resolve().parents[1] / "common/sectors/volume_report_sectors.csv")}
+    sectors = {ticker(r["code"]): r["sector"] for r in rows(Path(__file__).resolve().parents[1] / "preprocessing/sectors/volume_report_sectors.csv")}
     panel = {}
     stocks = {}
     for index, date in enumerate(calendar):

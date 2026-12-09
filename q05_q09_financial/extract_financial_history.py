@@ -84,7 +84,7 @@ def main():
                    if r["usable"].lower() == "true" and args.start <= r["date"] <= args.end)
     if not dates or len(dates) != len(set(dates)):
         raise ValueError("Empty or duplicated analysis calendar")
-    sector_rows = read_csv(Path(__file__).resolve().parents[1] / "common/sectors/volume_report_sectors.csv")
+    sector_rows = read_csv(Path(__file__).resolve().parents[1] / "preprocessing/sectors/volume_report_sectors.csv")
     codes = set(audit.STOCKS) if args.pilot else {r["code"].strip().upper().zfill(6) for r in sector_rows}
     if not args.pilot:
         codes.update(r["code"].strip().upper().zfill(6) for r in read_csv(args.master) if r["code"].strip())

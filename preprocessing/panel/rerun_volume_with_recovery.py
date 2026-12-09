@@ -15,7 +15,7 @@ import pandas as pd
 HOME = Path.home()
 BASELINE = HOME / "stock_analysis/full_volume_research/full_baseline_20261115"
 RECOVERY = HOME / "stock_analysis/recovery_7days_20261123_144114_5dw9b2j8/recovered_7days.csv"
-SOURCE = HOME / "stock_full_volume_research.py"
+SOURCE = Path(__file__).with_name("stock_full_volume_research.py")
 TARGETS = set("2024-09-04 2024-09-11 2024-10-15 2024-10-18 2024-11-21 2024-11-22 2025-08-08".split())
 
 
@@ -102,7 +102,7 @@ def main():
     parser.add_argument("--baseline", type=Path, default=BASELINE)
     parser.add_argument("--recovery", type=Path, default=RECOVERY)
     parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parent / "baseline/stock_full_volume_research.py")
-    parser.add_argument("--helper", type=Path, default=Path(__file__).resolve().parents[1] / "common/quote_validation/step09b1_build_small_timeseries.py")
+    parser.add_argument("--helper", type=Path, default=Path(__file__).resolve().parents[1] / "quote_validation/step09b1_build_small_timeseries.py")
     args_cli = parser.parse_args()
     BASELINE, RECOVERY, SOURCE = args_cli.baseline, args_cli.recovery, args_cli.source
     patched, horizons = load_analysis()

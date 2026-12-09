@@ -87,7 +87,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     sectors = {
         code(row["code"]): row["sector"]
-        for row in read(Path(__file__).resolve().parents[1] / "common/sectors/volume_report_sectors.csv", ["code", "sector"])
+        for row in read(Path(__file__).resolve().parents[1] / "preprocessing/sectors/volume_report_sectors.csv", ["code", "sector"])
     }
     before, after = snapshot(START), snapshot(END)
     if before == after:

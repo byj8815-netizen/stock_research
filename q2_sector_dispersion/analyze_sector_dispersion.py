@@ -15,7 +15,7 @@ import pandas as pd
 
 HOME = Path.home()
 INPUT = HOME / "stock_analysis/full_volume_research/volume_recovery_analysis_kph9z2kz/krx_volume"
-SECTORS = Path(__file__).resolve().parents[1] / "common/sectors/volume_report_sectors.csv"
+SECTORS = Path(__file__).resolve().parents[1] / "preprocessing/sectors/volume_report_sectors.csv"
 MIN_STOCKS = 5
 WINDOW = 60
 
