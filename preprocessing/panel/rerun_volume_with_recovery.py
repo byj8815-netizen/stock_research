@@ -101,10 +101,11 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, default=BASELINE)
     parser.add_argument("--recovery", type=Path, default=RECOVERY)
-    parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parent / "baseline/stock_full_volume_research.py")
+    parser.add_argument("--source", type=Path, default=SOURCE)
     parser.add_argument("--helper", type=Path, default=Path(__file__).resolve().parents[1] / "quote_validation/step09b1_build_small_timeseries.py")
     args_cli = parser.parse_args()
-    BASELINE, RECOVERY, SOURCE = args_cli.baseline, args_cli.recovery, args_cli.source
+    BASELINE = args_cli.baseline.resolve()
+    RECOVERY, SOURCE = args_cli.recovery, args_cli.source
     patched, horizons = load_analysis()
     original = runpy.run_path(str(SOURCE))
     settings = json.loads((BASELINE / "settings.json").read_text(encoding="utf-8-sig"))
