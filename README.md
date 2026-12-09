@@ -10,10 +10,10 @@
 | 연구 | 실제 작업 코드와 주요 결과 |
 |---|---|
 | 공통 전처리 | [preprocessing](preprocessing). 원본 HTML 구조 확인, 종목 범위와 업종 연결, 시세 검증, 일별 파일 생성, 부분 수집 진단 및 KRX 복구에 사용한 코드다. |
-| 1. 시가총액 순위 | [q1_market_cap](q1_market_cap). KRX 두 기준일 시세로 순위, 진입·이탈, 업종별 순위 이동과 시총 비중, 상위 10·30·50위 잔류를 계산한다. |
-| 2. 업종 간 수익률 격차 | [q2_sector_dispersion](q2_sector_dispersion). 종목별 종가를 업종별 일간 수익률로 변환하고 누적 성과와 60거래일 분산을 계산한다. HTML과 공통 수익률 CSV를 만든다. |
-| 3. 업종 간 동조화 | [q3_sector_comovement](q3_sector_comovement). 연구 2의 일간 수익률을 읽어 상관행렬, 이동 상관, 급변일 비교와 두 연구의 통합 HTML을 만든다. |
-| 4. 거래량과 가격 | [q4_volume_price](q4_volume_price). 원본 추출·급증 분석, 복구 전후 비교, 급증 정의와 업종을 바꿔 볼 수 있는 HTML을 만든다. |
+| 1. 시가총액 순위 | [market_cap_analysis](market_cap_analysis). KRX 두 기준일 시세로 순위, 진입·이탈, 업종별 순위 이동과 시총 비중, 상위 10·30·50위 잔류를 계산한다. |
+| 2. 업종 간 수익률 격차 | [inter_sector_return_analysis](inter_sector_return_analysis). 종목별 종가를 업종별 일간 수익률로 변환하고 누적 성과와 60거래일 분산을 계산한다. HTML과 공통 수익률 CSV를 만든다. |
+| 3. 업종 간 동조화 | [sector_comovement_analysis](sector_comovement_analysis). 연구 2의 일간 수익률을 읽어 상관행렬, 이동 상관, 급변일 비교와 두 연구의 통합 HTML을 만든다. |
+| 4. 거래량과 가격 | [volume_surge_and_price_movement_analysis](volume_surge_and_price_movement_analysis). 원본 추출·급증 분석, 복구 전후 비교, 급증 정의와 업종을 바꿔 볼 수 있는 HTML을 만든다. |
 | 5–9. 재무제표 연구 | [q05_q09_financial](q05_q09_financial). 제약업종과 선정 20종목의 영업이익률, 실적 발표 전후 수익률, 추정 오차, 부채비율과 변동성, 저PBR을 분석한다. 일별 재무자료 추출과 결측 검증 코드도 포함한다. |
 
 ## 실행 준비
@@ -54,21 +54,21 @@ python3 preprocessing/panel/rerun_volume_with_recovery.py --baseline output/base
 `data/krx/`에 `krx_20240327.csv`와 `krx_20260902.csv`를 둔다.
 
 ```bash
-python3 q1_market_cap/analyze_market_cap_ranks.py --input data/krx --output output
-python3 q1_market_cap/market_cap_endpoint_comparisons.py --input data/krx --output output
+python3 market_cap_analysis/analyze_market_cap_ranks.py --input data/krx --output output
+python3 market_cap_analysis/market_cap_endpoint_comparisons.py --input data/krx --output output
 ```
 
 비교는 연구에 사용한 두 날짜의 공식 시가총액과 당시 업종 연결표를 바탕으로 한다. 20·60거래일 평균과 무작위 기준선 비교에는 일별 시가총액 입력이 추가로 필요하다.
 
 ## 2–4. 복구된 일별 파일로 본 분석 실행
 
-복구 재분석 결과의 `krx_volume/` 경로를 Q2와 Q4의 공통 입력으로 연결한다. Q3은 Q2가 생성한 `sector_daily_returns_fixed.csv`가 있는 결과 폴더를 입력으로 사용한다. 이전 거래량 보고서 생성 코드는 `q4_volume_price/earlier_reports/`에 있다.
+복구 재분석 결과의 `krx_volume/` 경로를 Q2와 Q4의 공통 입력으로 연결한다. Q3은 Q2가 생성한 `sector_daily_returns_fixed.csv`가 있는 결과 폴더를 입력으로 사용한다. 이전 거래량 보고서 생성 코드는 `volume_surge_and_price_movement_analysis/earlier_reports/`에 있다.
 
 ```bash
 RECOVERED="/path/to/volume_recovery_analysis/krx_volume"
-python3 q2_sector_dispersion/analyze_sector_dispersion.py --input "$RECOVERED" --output output
-python3 q3_sector_comovement/analyze_sector_comovement.py --input "/path/to/sector_dispersion"
-python3 q4_volume_price/build_volume_price_report.py --input "$RECOVERED" --output output
+python3 inter_sector_return_analysis/analyze_sector_dispersion.py --input "$RECOVERED" --output output
+python3 sector_comovement_analysis/analyze_sector_comovement.py --input "/path/to/sector_dispersion"
+python3 volume_surge_and_price_movement_analysis/build_volume_price_report.py --input "$RECOVERED" --output output
 ```
 
 ## 5–9. 재무표 추출

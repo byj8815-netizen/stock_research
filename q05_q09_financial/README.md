@@ -22,7 +22,7 @@
 - **연구 1**의 재집계 코드는 `margin_events.csv`, 검증한 시세 `pharma_sector_margin_price_recovered_windows.csv`, 직전 분기 이익률 검토 `pharma_sector_margin_gap_review.csv`를 읽는다. 새 결과 폴더에 종목·분기별 자료와 전체 집계표를 저장한다.
 - **연구 2~3**은 재무 스냅샷의 발표 전 추정치를 공시 실제값과 연결한다. 개별 공시·IR 확인으로 수정한 공개일은 달력 입력에 반영한다. 증권사 자료에서 별도로 찾은 값은 동일 분기와 회계 기준이 확인된 경우에만 비교에 쓸 수 있다.
 - **연구 4**의 공시 검증 버전은 `--gap-audit`에 `pharma_sector_debt_recovery_verified.csv` 또는 후속 검증본을 지정한다. 급락일 수가 부족한 분기의 제외 사유는 결과 기록에서 확인할 수 있다.
-- **연구 5**는 분석 폴더의 `dart_research_data/`에 연간 공시 ZIP과 2026년 반기 재무상태표 ZIP을, Windows `Downloads/`에 `krx_20240327.csv`, `krx_20260902.csv`, `volume_price_lead_lag.html`을 사용한다. 공식 공시 목록은 `--disclosures`, 종목 범위는 `--calendar`로 전달한다. 저장소 루트에서 PowerShell의 `$env:PYTHONPATH = (Resolve-Path q1_market_cap).Path`를 설정하면 공통 KRX CSV 판독 코드를 불러올 수 있다.
+- **연구 5**는 분석 폴더의 `dart_research_data/`에 연간 공시 ZIP과 2026년 반기 재무상태표 ZIP을, Windows `Downloads/`에 `krx_20240327.csv`, `krx_20260902.csv`, `volume_price_lead_lag.html`을 사용한다. 공식 공시 목록은 `--disclosures`, 종목 범위는 `--calendar`로 전달한다. 저장소 루트에서 PowerShell의 `$env:PYTHONPATH = (Resolve-Path market_cap_analysis).Path`를 설정하면 공통 KRX CSV 판독 코드를 불러올 수 있다.
 
 초기에 범위와 방법을 확인했던 [서버 업종 분석](pharma_analysis/analyze_original_sector_financials.py), [20종목 이익률 분석](pharma_analysis/analyze_pharma20_q1.py), [실적 표 변경일 기준 분석](pharma_analysis/analyze_pharma20_q2.py), [공개 자료 기반 비교](pharma_analysis/analyze_pharma_financials.py)도 보관했다.
 
