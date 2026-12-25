@@ -1,0 +1,64 @@
+{
+  "description": "Numerical panel and event tables for additional_analysis/recalculate.py",
+  "panel_shape": [
+    2586,
+    2,
+    550
+  ],
+  "first_date": "2024-03-27",
+  "last_date": "2026-09-02",
+  "source_sha256": {
+    "volume_price_lead_lag.html": "3f13980ae419b0cecc62642195b11b62bb7813f00aaf9bb9236de394770f1ca9",
+    "margin_events.csv": "8deca8ad2cda744e4c27b22bf3e075eb78602bf85a88040d1c511a67e9cd99c8",
+    "pharma_sector_margin_price_recovered_windows.csv": "7d56bc291e78134c4b24480b39ac792fa7c989e09402563aecb29f4b82b29788",
+    "pharma_sector_margin_gap_review.csv": "56ca18d9de6dbb3c7acd8d0b03613b3b119aef5a61bd1211b2ba27392dbca459",
+    "pharma_sector_calendar.csv": "8a92518fd8609e15aae8a4bca691eec22e0d37c97e2d5da80c7c1481f9e33801",
+    "q2_event_audit.csv": "0303f418f556a13ea287260565474c3df462e4685699848941ac149684fbc949",
+    "forecast_events.csv": "1bbbbb6f97166a9768f68438bc1a1d5f11fb6ac16ecce1fb3214090693d211b8",
+    "pharma_sector_low_pbr_results.csv": "7cdac8ee59b8f1131770ff0279fd104997b798d08e39fe63862fd9cffa66a7e2",
+    "krx_20240327.csv": "bc2cbacef21e56a1851f86d552544f6fdd89558bc46fd41630a7bd422e299b8f",
+    "krx_20260902.csv": "ca3c42cc1fcc02d0ce99afcd06a606dd9c9e83e15e7025ca8b0f0f09ffbd57d3"
+  },
+  "files": {
+    "price_panel.npz": {
+      "bytes": 7129426,
+      "sha256": "59e26c98c2146b387cae15992b7827ee93b63d4a2b4d7dff5dc1efcd77638385"
+    },
+    "margin_events.csv": {
+      "bytes": 212602,
+      "sha256": "8deca8ad2cda744e4c27b22bf3e075eb78602bf85a88040d1c511a67e9cd99c8"
+    },
+    "pharma_sector_margin_price_recovered_windows.csv": {
+      "bytes": 1192,
+      "sha256": "7d56bc291e78134c4b24480b39ac792fa7c989e09402563aecb29f4b82b29788"
+    },
+    "pharma_sector_margin_gap_review.csv": {
+      "bytes": 5795,
+      "sha256": "56ca18d9de6dbb3c7acd8d0b03613b3b119aef5a61bd1211b2ba27392dbca459"
+    },
+    "pharma_sector_calendar.csv": {
+      "bytes": 386815,
+      "sha256": "8a92518fd8609e15aae8a4bca691eec22e0d37c97e2d5da80c7c1481f9e33801"
+    },
+    "q2_event_audit.csv": {
+      "bytes": 15565,
+      "sha256": "0303f418f556a13ea287260565474c3df462e4685699848941ac149684fbc949"
+    },
+    "forecast_events.csv": {
+      "bytes": 149557,
+      "sha256": "1bbbbb6f97166a9768f68438bc1a1d5f11fb6ac16ecce1fb3214090693d211b8"
+    },
+    "pharma_sector_low_pbr_results.csv": {
+      "bytes": 52814,
+      "sha256": "7cdac8ee59b8f1131770ff0279fd104997b798d08e39fe63862fd9cffa66a7e2"
+    },
+    "krx_20240327.csv": {
+      "bytes": 105581,
+      "sha256": "972cbbb44160d02f77afbc5321d17e88e2ce1d357e9510e3489b322757a46b24"
+    },
+    "krx_20260902.csv": {
+      "bytes": 108273,
+      "sha256": "2320efed77520dd8e1add41cde32b06238d580ad2a9cfb003005e5cb6aae7bec"
+    }
+  }
+}
