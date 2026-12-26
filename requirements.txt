@@ -1,4 +1,5 @@
-numpy
+numpy>=1.25
 pandas
-matplotlib
+matplotlib>=3.8
 beautifulsoup4
+Pillow>=9

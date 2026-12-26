@@ -1,0 +1,16 @@
+﻿panel,sector,value
+return,전기장비,177.73
+return,복합기업,89.58
+return,손해보험,85.59
+return,은행,82.01
+return,조선,74.70
+return,항공사,-27.74
+return,자동차,-32.21
+return,가정용기기와용품,-32.42
+return,종이와목재,-34.56
+return,방송과엔터테인먼트,-48.97
+change,백화점과일반상점,15.31
+change,우주항공과국방,14.83
+change,손해보험,8.25
+change,복합기업,7.88
+change,은행,2.89

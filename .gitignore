@@ -3,9 +3,20 @@ __pycache__/
 .venv/
 .env
 .env.*
-data/
+/data/*
+!/data/processed/
+!/data/processed/**
 output/
 outputs/
 *.csv.gz
+!/data/processed/*.csv.gz
 *.parquet
 *.log
+
+# Raw archive, private local configuration and generated caches
+/raw/
+/data/raw/
+/archive/
+config.local.*
+*.pem
+*.key

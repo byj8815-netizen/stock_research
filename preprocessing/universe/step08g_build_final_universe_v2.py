@@ -6,7 +6,7 @@ This script NEVER writes to /mnt/data/stock. Input CSVs are read-only.
 
 Workflow:
   python step08g_build_final_universe.py inspect
-  python step08g_build_final_universe.py build --config /home/s202116929/stock_analysis/step08g_config.json
+  python step08g_build_final_universe.py build --config ~/stock_analysis/step08g_config.json
 
 Inspect creates a CSV inventory and a JSON configuration TEMPLATE in the output folder.
 Edit that template to point at the ACTUAL step 8-A..8-F CSV files and columns.
@@ -24,8 +24,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
-BASE = Path('/home/s202116929/stock_analysis')
-RAW = Path('/mnt/data/stock')
+BASE = Path.home() / 'stock_analysis'
+RAW = Path(__import__('os').environ.get('STOCK_RAW_ROOT', '/mnt/data/stock'))
 OUT = BASE / 'step08g'
 EXPECTED = 4813
 
