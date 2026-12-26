@@ -1,96 +1,76 @@
-# 금융통계 기말 프로젝트 · 한국 주식시장 2년 반 (2024.03–2026.09)
+# 한국 주식시장의 업종별 성과와 제약기업의 실적·주가
 
-[최종 보고서 추가 분석 코드와 실행 방법](additional_analysis/README.md) · 공통 1–4, 재무 1–5, 2025년 7월 시세 공백 점검
+금융통계 기말 보고서 · 왕동욱 · 2024-03-27 ~ 2026-09-02
 
-학교 서버에 보관된 네이버 금융 종목별 HTML에서 일별 종가와 거래량을 추출해, **2024년 3월 27일부터 2026년 9월 2일까지** 코스피·코스닥 시장의 변화를 분석했다. 1차 발표는 전체 시장 공통 질문 4개를, 2차 발표는 제약업종 재무제표 질문 5개를 다룬다.
+**[최종 보고서 읽기](report/report.md)** · [AI 사용 기록](docs/ai_log.md) · [이전 연구 과정](docs/research_history.md)
 
-> **▶ [2차 발표 슬라이드 · 제약업종 재무제표](https://byj8815-netizen.github.io/stock_research/reports/second_presentation_pharma_financials.html)**
->
-> **▶ [1차 발표 슬라이드 · 한국 주식시장](https://byj8815-netizen.github.io/stock_research/reports/first_presentation_market_analysis.html)** · [GitHub Pages](https://byj8815-netizen.github.io/stock_research/)
->
-> 위 링크에서 로그인 없이 슬라이드를 열 수 있다. 좌우 방향키로 넘긴다.
+## 아홉 질문의 결론
 
-- **발표 자료 원본** · [1차 HTML](reports/first_presentation_market_analysis.html) · [2차 HTML](reports/second_presentation_pharma_financials.html)
-- **실행과 검증** · [1차 연구 실행 안내](docs/run_market_research.md) · [2차 연구 실행 안내](q05_q09_financial/README.md) · [자료 결함 처리 기록](docs/data_quality_log.md) · [연구 정의 메모](docs/research_definition_notes.md)
+| 질문 | 한 문장 결론 |
+|---|---|
+| [공통 1](report/report.md#공통-1) | 시가총액 상위 30종목 중 20개가 남았고 신규 진입 10개 중 3개가 전기장비였으며, 두 시점 공통 2,496종목의 순위 이동 폭 중앙값은 194계단이었다. |
+| [공통 2](report/report.md#공통-2) | 60거래일 누적수익률의 업종 간 표준편차는 초반 7.90%p에서 후반 10.78%p로 2.88%p 커졌다. |
+| [공통 3](report/report.md#공통-3) | 60일 이동 평균 상관은 0.262~0.759였고 급락일 상관은 보정 전 0.624로 보통 날 0.394보다 높았지만 시장 분산비로 보정하면 0.382로 낮아졌다. |
+| [공통 4](report/report.md#공통-4) | 거래량 2배 급증 뒤 5일 절대수익률은 평소보다 1.75%p 컸고 주가가 3% 이상 움직인 뒤 5일 내 급증 확률도 2.03%p 높아 한쪽이 항상 앞서지는 않았다. |
+| [재무 1](report/report.md#재무-1) | 직전 이익률이 높고 더 개선된 집단의 20일 수익률 중앙값이 −0.04%로 가장 높았으며, 낮았다가 상승한 집단(−1.08%)도 높았다가 하락한 집단(−1.45%)보다 앞섰다. |
+| [재무 2](report/report.md#재무-2) | 95건의 연결 표본에서 10일 후에도 상회 집단이 2.98%p 앞섰고, 이후 격차 변화가 0.50%p 이내로 유지되는 시점은 관찰 기간 안에 확인되지 않았다. |
+| [재무 3](report/report.md#재무-3) | 직접 발표 13종목 중 삼성바이오로직스의 절대오차 중앙값이 359억 원으로 가장 컸고 전체 96건의 과대·과소는 47건·48건, 마지막 한 달의 상향·하향은 37건·38건이었다. |
+| [재무 4](report/report.md#재무-4) | 급락일 변동성 중앙값은 고부채 2.76%, 저부채 3.02%였고 부채비율과 변동성의 순위상관은 −0.039로 약했다. |
+| [재무 5](report/report.md#재무-5) | 시작일 PBR 확인 133종목 중 저PBR 37종목(27.82%) 중 종료일 확인이 가능한 36개 모두 1배 미만이었고 ROE 양수 집단의 수익률 중앙값이 14.70%p 높았다. |
 
-## 2차 발표 · 제약업종 재무제표 질문 5개
+## 저장소 구조
 
-서버의 업종 연결표에서 **제약으로 분류된 158종목**을 대상으로 했다. 발표에는 별도로 선정한 **제약·바이오 20종목**의 결과도 함께 담았다. 서버에 저장된 네이버 기업실적분석 표와 일별 시세를 기본으로 사용하고, 실적 공개일과 재무 수치는 기업 공시 및 IR 자료를 대조했다. 저PBR 판정에는 기준일 KRX 시가총액과 당시 공개된 장부자본을 사용했다.
+- `report/report.md`: 최종 보고서 (목차, 그림, 표, 수식, 참고문헌)
+- `code/`: 번호순 실행 스크립트
+- `data/processed/`: 분석용 정제 CSV와 압축 시세 패널
+- `figures/`: 최종 보고서의 번호별 그림 17개
+- `docs/ai_log.md`: AI 사용 기록
+- 기존 `preprocessing/`, 질문별 분석 폴더, `additional_analysis/`, `reports/`: 원자료 추출 및 분석 과정, 발표 결과, 재계산 모듈을 보존한 기록
 
-| 질문 | 제약업종 분석 결과 |
-| --- | --- |
-| 1. 영업이익률과 수익률 | 이후 20거래일 수익률 중앙값은 이익률 **상승 집단 −0.46%, 하락 집단 −1.54%**였다. 같은 분기에 이익률이 높은 집단은 −0.55%, 낮은 집단은 −1.61%였다. |
-| 2. 실적 발표 뒤 주가 반응 | 공개일과 시세를 연결한 1,429건을 추적했다. 직접 발표 표본에서 10거래일 뒤 누적 수익률 중앙값은 **추정 상회 +1.88%, 하회 −1.56%**였다. 반응 종료 시점은 특정하지 못했다. |
-| 3. 영업이익 추정 오차 | 추정치와 실제치가 모두 있는 직접 발표 96건에서 **과대 47건, 과소 48건, 일치 1건**이었다. 발표 30일 전과 1일 전을 비교할 수 있었던 82건에서는 상향 37건, 하향 38건, 유지 7건이었다. |
-| 4. 부채비율과 변동성 | 156종목의 종목·분기 관측 733건을 분석했다. 급락일 변동성 중앙값은 부채비율 낮은 집단 3.02%, 높은 집단 2.76%였다. 부채비율과 급락일 변동성의 순위상관은 −0.039였다. |
-| 5. 저PBR의 이후 성과 | 시작 PBR을 판정한 133종목 중 **37종목(27.82%)**이 1배 미만이었다. 종료 PBR을 확인한 36종목 모두 1배 미만에 머물렀다. 수익률을 비교한 표본의 중앙값은 시작 ROE 양수 집단 −22.74%, 음수 집단 −37.44%였다. |
+## 실행 방법
 
-실행에 쓰인 공개일 달력, 재무 스냅샷, 복구 시세, 외부 공시 검토표의 준비 방법과 연구별 스크립트는 [2차 연구 실행 안내](q05_q09_financial/README.md)에 있다.
-
-## 1차 발표 · 전체 시장 공통 질문 4개
-
-수집 날짜 폴더 591개를 점검했다. 이전 거래일 시세가 반복된 41일을 분석 달력에서 제외하고, 부분 수집된 7일의 누락 관측 **9,293건**을 KRX 시세로 복구했다. 최종 분석 달력은 **550거래일**이다. 복구판 거래량 분석 자료에는 2,586종목이 들어 있으며, 종가와 거래량이 모두 있는 종목·거래일 조합은 1,345,561건이다.
-
-| 질문 | 주요 결과 |
-| --- | --- |
-| 1. 시가총액 순위는 얼마나 바뀌었는가 | 시작일 상위 30종목 중 **20종목이 잔류**, 10종목이 진입하고 10종목이 이탈했다. 신규 진입 10종목 중 전기장비가 3종목이었다. |
-| 2. 업종 간 수익률 격차는 벌어졌는가 | 41개 업종에서 전기장비 누적 수익률은 **+177.73%**, 방송과엔터테인먼트는 **−48.97%**였다. 종료일 누적 수익률의 업종 간 표준편차는 44.07%p였다. 최근 60거래일 수익률의 업종 간 표준편차는 초반 평균 7.90%p에서 후반 평균 10.78%p로 커졌다. |
-| 3. 업종들은 같이 움직였는가 | 일간 수익률의 업종 쌍 평균 상관은 **급변일 0.856, 보통 날 0.394**였다. 60거래일 이동 상관의 초반 평균은 0.566, 후반은 0.715였다. |
-| 4. 거래량 급증 뒤 주가는 어떻게 움직였는가 | 직전 20거래일 평균의 2배 이상을 급증으로 잡으면 이후 **5·10·20거래일 평균 수익률은 각각 +0.51%, +0.53%, +0.27%**였다. 급증 뒤 5일간 가격 변동 폭은 비교 기준을 바꿔도 더 컸고, 주가가 크게 움직인 뒤의 급증 확률 차이는 기준에 따라 부호가 바뀌었다. |
-
-## 폴더 구조
-
-| 폴더 | 역할 |
-| --- | --- |
-| [preprocessing/](preprocessing) | 원본 HTML 구조와 시세 검증, 종목 마스터·업종 연결, 일별 CSV 추출, 부분 수집 진단과 KRX 복구 |
-| [market_cap_analysis/](market_cap_analysis) | 시가총액 상위권 교체, 업종별 순위 이동과 시가총액 비중 |
-| [inter_sector_return_analysis/](inter_sector_return_analysis) | 업종별 일간·누적 수익률, 60거래일 수익률 격차 |
-| [sector_comovement_analysis/](sector_comovement_analysis) | 업종 쌍 상관행렬, 이동 상관, 시장 급변일과 보통 날 비교 |
-| [volume_surge_and_price_movement_analysis/](volume_surge_and_price_movement_analysis) | 거래량 급증 분석과 업종·급증 기준을 바꿔 볼 수 있는 HTML |
-| [q05_q09_financial/](q05_q09_financial) | 제약업종 재무자료 추출, 공시 검증과 재무제표 질문 5개 분석 |
-| [reports/](reports) | 발표 HTML과 시가총액 순위 상세 HTML |
-| [docs/](docs) | 실행 안내, 결측·이상치 처리 기록, 연구 정의 메모 |
-
-## 재현 방법
-
-Linux 또는 WSL의 Bash에서 저장소를 내려받고, Python 가상환경에 [필요한 패키지](requirements.txt)를 설치한다.
+Python 3.10 이상과 한글 글꼴이 필요하다. Linux에서는 `fonts-noto-cjk`를 설치하거나 `STOCK_FONT` 환경 변수에 한글 글꼴 파일 경로를 지정한다. Windows는 맑은 고딕을 자동 탐지한다.
 
 ```bash
 git clone https://github.com/byj8815-netizen/stock_research.git
 cd stock_research
-python3 -m venv .venv
-source .venv/bin/activate
 python -m pip install -r requirements.txt
-mkdir -p data/krx output
+python code/01_load.py
+python code/02_clean.py
+python code/03_analyze.py
+python code/04_figures.py
+python code/05_verify.py
 ```
 
-**시가총액 분석**은 `data/krx/`에 KRX 전종목 시세 파일 `krx_20240327.csv`와 `krx_20260902.csv`를 두고 실행한다.
+01은 정제 CSV를 로컬 캐시로 변환하고, 02는 시세 및 업종 수를 확인하며, 03은 아홉 질문의 추가 분석을 재계산한다. 04는 그림 17개를 다시 생성하고, 05는 보고서 수치 59개와 PNG 17개를 검사한다. 결과 JSON과 임시 파일은 `outputs/final/`에 저장한다. 글꼴·라이브러리 버전에 따라 픽셀 모양이 조금 달라질 수 있다.
 
-```bash
-python market_cap_analysis/analyze_market_cap_ranks.py --input data/krx --output output
-```
+### 원자료 경로로 실행할 경우
 
-**업종·거래량 분석**에서는 복구한 `krx_volume/`을 업종 수익률과 거래량 분석에 공통으로 쓴다. 업종 동조화는 업종 수익률 스크립트가 생성한 결과 폴더를 읽는다.
+학교 서버의 원본 HTML은 공개 저장소에 넣지 않았다. 정제 자료 기반의 위 실행에는 서버 연결이 필요 없다. 원본부터 다시 분석하려면 원자료 접근 권한과 별도 추출·복구 자료가 필요하다. 예를 들어 Linux에서는 `export STOCK_RAW_ROOT=/mnt/data/stock`으로 원자료 경로를 지정하고 [시장 원본 추출 실행 안내](docs/run_market_research.md), [재무 분석 실행 안내](q05_q09_financial/README.md)의 각 스크립트 인자에 해당 경로를 전달한다. 원자료는 읽기 전용이며, 로그와 결과는 별도 경로에 쓴다.
 
-```bash
-RECOVERED="/실제/복구_결과/krx_volume"
-python inter_sector_return_analysis/analyze_sector_dispersion.py --input "$RECOVERED" --output output
+### 재현 범위와 자료 형식
 
-SECTOR_RESULT="/실제/sector_dispersion_결과_폴더"
-python sector_comovement_analysis/analyze_sector_comovement.py --input "$SECTOR_RESULT"
-python volume_surge_and_price_movement_analysis/build_volume_price_report.py --input "$RECOVERED" --output output
-```
+- `price_panel.csv.gz`: 종목별 종가·거래량 두 행, 550개 관측일 열. 기존 시세 패널을 수치 손실 없이 CSV로 압축했으며 결측과 무거래를 보존한다.
+- KRX 두 기준일 CSV는 기존 CP949 인코딩, 나머지 CSV는 UTF-8 계열이다. 종목코드는 문자열로 읽는다.
+- `figure_values.csv`는 figure·label·v1~v4로 구성된 발표 및 본문 그림 집계표이며, 열의 의미는 04_figures.py에 명시했다. `sector_q2.csv`는 업종별 집계표다.
+- 정제 자료로 검증 가능한 분석과 이전 발표 집계로 그리는 그림을 구분했다. 특히 발표 직접 비교의 106건 원자료 전체 및 부채비율 최초 집계 733건의 원자료 전부, 일부 장기 추정치 수정 경로 및 거래량 선후관계의 모든 원시 이벤트는 현재 공개 정제본만으로 처음부터 재계산할 수 없다. 이러한 집계 그림은 실제 저장된 수치로 다시 그리며, 추가 분석 59개 수치 검증과 구별한다.
+- 2025-07-02~31은 원본 수집 폴더가 없어 보간하지 않았다. 공백을 제외한 민감도도 별도 계산한다.
 
-업종 수익률 스크립트가 마지막에 출력한 HTML 경로에서 **HTML을 담고 있는 폴더**를 `SECTOR_RESULT`에 지정한다. 원본 HTML 추출부터 시작하는 명령, KRX 복구 파일의 이름, 출력 CSV·HTML, 오류 대응은 [1차 연구 실행 안내](docs/run_market_research.md)를 참고한다.
+## 그림 코드 데이터 대응표
 
-저장소에는 분석 코드, 종목별 업종 연결표, 발표 HTML이 들어 있다. 학교 서버 원본 HTML, 종목 마스터, KRX 다운로드 파일과 전체 일별 산출물은 별도로 준비해야 한다. 초기 원본 목록 조사와 날짜 점검에 사용한 서버 스크립트의 파일명은 [전처리 안내](preprocessing/README.md)에 기록했다.
+그림 생성 코드는 모두 [code/04_figures.py](code/04_figures.py), 재계산 코드는 [code/03_analyze.py](code/03_analyze.py)이며, 원 분석 코드의 대응표는 [보고서 부록](report/report.md#그림의-재현-범위)에 있다. CSV는 달리 표시하지 않은 경우 `data/processed/` 기준이다.
 
-## 분석 규칙과 자료 출처
-
-- **시가총액 순위** · 두 기준일의 KRX 공식 시가총액을 종목코드로 연결했다. 코스피·코스닥 우선주를 포함했다.
-- **분석 달력과 업종** · 종목별 업종 연결표를 사용했다. 업종 수익률과 동조화는 매일 유효 종목이 5개 이상인 41개 업종을 고정해 549일의 일간 수익률을 비교했다.
-- **업종 수익률과 격차** · 업종 내 종목의 일간 수익률을 동일 비중으로 평균하고 복리로 누적했다. 기간 누적 수익률과 최근 60거래일 수익률의 업종 간 표준편차를 각각 구했다.
-- **동조화** · 41개 업종을 동일 비중으로 평균한 일간 수익률의 절댓값 상위 10%를 급변일로 삼았다. 820개 업종 쌍의 피어슨 상관을 한 번씩 계산해 평균했다.
-- **거래량 급증** · 당일 거래량을 직전 20거래일 평균과 비교하고, 전일 거래량·7일과 60일 평균·20일 중앙값으로도 계산했다. 일별 자료에서 관찰되는 선후 관계를 비교했다.
-- **시세와 배당** · 수익률은 미수정 종가 기준이며 배당은 제외했다. 결측이나 가격 단절이 있는 구간은 분석별 유효 조건에 따라 처리했다.
-- **원문 자료** · 시가총액 상위 30위 진입·이탈과 업종별 등락을 설명하는 데 참고한 기업 공시·IR·기관 자료는 [1차 발표 슬라이드](https://byj8815-netizen.github.io/stock_research/reports/first_presentation_market_analysis.html)의 해당 페이지에 링크했다.
+| 그림 번호 | PNG 파일 (figures/) | 코드 | 분석 CSV/입력 | 재현 종류 |
+|---|---|---|---|---|
+| 1-1·1-2 | [fig01_1.png](figures/fig01_1.png), [fig01_2.png](figures/fig01_2.png) | `04_figures.py` | krx_20240327.csv, krx_20260902.csv, volume_report_sectors.csv | 재계산 |
+| 2-1·2-2 | [fig02_1.png](figures/fig02_1.png), [fig02_2.png](figures/fig02_2.png) | `04_figures.py` | price_panel.csv.gz | 재계산 |
+| 2-3 | [fig02_3.png](figures/fig02_3.png) | `04_figures.py` | sector_q2.csv | 저장된 업종별 집계 |
+| 3-1·3-2 | [fig03_1.png](figures/fig03_1.png), [fig03_2.png](figures/fig03_2.png) | `04_figures.py` | price_panel.csv.gz | 재계산 |
+| 4-1 | [fig04_1.png](figures/fig04_1.png) | `04_figures.py` | price_panel.csv.gz | 재계산 |
+| 4-2 | [fig04_2.png](figures/fig04_2.png) | `04_figures.py` | figure_values.csv | 저장된 비교 집계 |
+| 5 | [fig05.png](figures/fig05.png) | `04_figures.py` | figure_values.csv; margin_events.csv, pharma_sector_margin_gap_review.csv, pharma_sector_margin_price_recovered_windows.csv | 그림은 발표 집계, 추가 분석은 재계산 |
+| 6 | [fig06.png](figures/fig06.png) | `04_figures.py` | figure_values.csv; forecast_events.csv, pharma_sector_calendar.csv, q2_event_audit.csv, price_panel.csv.gz | 그림은 발표 집계, 연결 표본 재계산 |
+| 7-1·7-2 | [fig07_1.png](figures/fig07_1.png), [fig07_2.png](figures/fig07_2.png) | `04_figures.py` | figure_values.csv; forecast_events.csv | 저장된 집계와 추정오차 검증 |
+| 8 | [fig08.png](figures/fig08.png) | `04_figures.py` | figure_values.csv; reports/second_presentation_pharma_financials.html, price_panel.csv.gz | 733건 발표 집계 / 부분 민감도 재계산 |
+| 9-1·9-2 | [fig09_1.png](figures/fig09_1.png), [fig09_2.png](figures/fig09_2.png) | `04_figures.py` | figure_values.csv; pharma_sector_low_pbr_results.csv | 시작·종료 집계 및 종목별 분포 |
+| A | [figA.png](figures/figA.png) | `04_figures.py` | price_panel.csv.gz | 재계산 |
