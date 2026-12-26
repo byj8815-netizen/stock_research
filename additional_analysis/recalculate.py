@@ -32,7 +32,9 @@ class Inputs:
         return data
 
     def read(self, name, encoding="utf-8-sig"):
-        return self.read_bytes(name).decode(encoding)
+        data = self.read_bytes(name)
+        # Canonical submission CSVs use UTF-8-SIG; older KRX copies use CP949.
+        return data.decode("utf-8-sig" if data.startswith(b"\xef\xbb\xbf") else encoding)
 
     def csv(self, name, encoding="utf-8-sig"):
         return list(csv.DictReader(self.read(name, encoding).splitlines(keepends=True)))
