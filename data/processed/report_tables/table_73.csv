@@ -1,0 +1,5 @@
+﻿파일,행 단위,주요 열,행 수
+pharma_158.csv,종목,"code, name",158
+pharma_sector_calendar.csv,종목·분기,"code, period, earliest_documented_quarter_release_date, evidence_type","1,580"
+pharma_sector_margin_revised_summary.csv,이익률 집단,"dimension, group, n, median_return_pct",6
+pharma_sector_low_pbr_results.csv,종목,"code, start_pbr, end_pbr, start_roe_pct, screened_return_pct",158

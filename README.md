@@ -40,9 +40,10 @@ python code/02_clean.py
 python code/03_analyze.py
 python code/04_figures.py
 python code/05_verify.py
+python code/06_check_report_format.py
 ```
 
-01은 정제 CSV를 로컬 캐시로 변환하고, 02는 시세 및 업종 수를 확인하며, 03은 아홉 질문의 추가 분석을 재계산한다. 04는 그림 17개를 다시 생성하고, 05는 보고서 수치 59개와 PNG 17개를 검사한다. 결과 JSON과 임시 파일은 `outputs/final/`에 저장한다. 글꼴·라이브러리 버전에 따라 픽셀 모양이 조금 달라질 수 있다.
+01은 정제 CSV를 로컬 캐시로 변환하고, 02는 시세 및 업종 수를 확인하며, 03은 아홉 질문의 추가 분석을 재계산한다. 04는 그림 17개를 다시 생성하고, 05는 보고서 수치 59개와 PNG 17개의 크기·배경을 검사한다. 06은 보고서의 표 번호, 열 수, 그림 링크, 수식 구분 기호, 전체 수치표 CSV 링크를 검사한다. 결과 JSON과 임시 파일은 `outputs/final/`에 저장한다. 글꼴·라이브러리 버전에 따라 픽셀 모양이 조금 달라질 수 있다.
 
 ### 원자료 경로로 실행할 경우
 
@@ -53,6 +54,7 @@ python code/05_verify.py
 - `price_panel.csv.gz`: 종목별 종가·거래량 두 행, 550개 관측일 열. 기존 시세 패널을 수치 손실 없이 CSV로 압축했으며 결측과 무거래를 보존한다.
 - 제출용 CSV는 UTF-8-SIG 인코딩이다. 종목코드는 문자열로 읽는다.
 - `figure_values.csv`는 figure·label·v1~v4로 구성된 발표 및 본문 그림 집계표이며, 열의 의미는 04_figures.py에 명시했다. `sector_q2.csv`는 업종별 집계표다.
+- [report_tables/](data/processed/report_tables/)는 보고서에서 접거나 나누어 표시한 표의 전체 집계값 및 파일 목록이다. 기존 분석용 정제 자료와 구분되는 보고서 수치표이며 새 원자료가 아니다.
 - 정제 자료로 검증 가능한 분석과 이전 발표 집계로 그리는 그림을 구분했다. 특히 발표 직접 비교의 106건 원자료 전체 및 부채비율 최초 집계 733건의 원자료 전부, 일부 장기 추정치 수정 경로 및 거래량 선후관계의 모든 원시 이벤트는 현재 공개 정제본만으로 처음부터 재계산할 수 없다. 이러한 집계 그림은 실제 저장된 수치로 다시 그리며, 추가 분석 59개 수치 검증과 구별한다.
 - 2025-07-02~31은 원본 수집 폴더가 없어 보간하지 않았다. 공백을 제외한 민감도도 별도 계산한다.
 
@@ -73,4 +75,4 @@ python code/05_verify.py
 | 7-1·7-2 | [fig07_1.png](figures/fig07_1.png), [fig07_2.png](figures/fig07_2.png) | `04_figures.py` | figure_values.csv; forecast_events.csv | 저장된 집계와 추정오차 검증 |
 | 8 | [fig08.png](figures/fig08.png) | `04_figures.py` | figure_values.csv; reports/second_presentation_pharma_financials.html, price_panel.csv.gz | 733건 발표 집계 / 부분 민감도 재계산 |
 | 9-1·9-2 | [fig09_1.png](figures/fig09_1.png), [fig09_2.png](figures/fig09_2.png) | `04_figures.py` | figure_values.csv; pharma_sector_low_pbr_results.csv | 시작·종료 집계 및 종목별 분포 |
-| A | [figA.png](figures/figA.png) | `04_figures.py` | price_panel.csv.gz | 재계산 |
+| 10 (부록) | [fig10_appendix.png](figures/fig10_appendix.png) | `04_figures.py` | price_panel.csv.gz | 재계산 |

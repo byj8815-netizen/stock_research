@@ -1,0 +1,10 @@
+﻿질문,주요 결과 파일,저장 내용
+공통 1,"`top30_changes.csv`, `all_rank_changes.csv`, `sector_rank_movement.csv`, `top_n_retention.csv`, `sector_market_cap_share.csv`","시가총액 순위, 진입·잔류·이탈, 업종별 순위 이동과 시가총액 비중"
+공통 2,"`sector_daily_returns_fixed.csv`, `sector_cumulative_index.csv`, `sector_dispersion.csv`, `sector_contributions.csv`","549일·41개 업종의 일간 수익률, 누적 성과, 이동 구간 격차와 업종별 기여도"
+공통 3,"`regime_summary.csv`, `rolling_correlation.csv`, `correlation_*.csv`","시장 상황별 평균 상관, 60거래일 이동 상관, 업종 쌍 상관행렬"
+공통 4,"`volume_price_lead_lag.html`, `comparison.csv`",종목별 종가·거래량을 포함한 대화형 분석 결과와 시세 복구 전후 비교
+재무 1,"`margin_events.csv`, `pharma_sector_margin_price_recovered_windows.csv`, `pharma_sector_margin_revised_summary.csv`","분기 영업이익률, 후속 수익률, 결측 복구 내역과 최종 집단별 통계"
+재무 2,"`event_audit.csv`, `event_daily.csv`, `event_summary.csv`","공개일·시세 검증 결과, 발표 전후 일별 수익률, 집단별 집계"
+재무 3,"`forecast_events.csv`, `forecast_snapshots.csv`, `forecast_revisions.csv`",실제 영업이익·발표 전 추정치·오차와 추정치 수정 경로
+재무 4,"`debt_events.csv`, `debt_coverage.csv`, `debt_summary.csv`, `pharma_sector_debt_recovery_verified.csv`","종목·분기별 부채비율과 변동성, 관측 요건, 집단별 결과와 공시 복구 기록"
+재무 5,`pharma_sector_low_pbr_results.csv`,"158종목의 시작·종료 PBR, 시작 ROE, 기간 수익률 및 제외 사유"

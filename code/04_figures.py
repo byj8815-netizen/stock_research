@@ -33,8 +33,12 @@ else:
     else:
         raise SystemExit("Install a Korean font (e.g. fonts-noto-cjk) or set STOCK_FONT.")
 plt.rcParams.update({"axes.unicode_minus": False, "font.size": 12,
+                     "axes.labelsize": 12, "xtick.labelsize": 12,
+                     "ytick.labelsize": 12, "legend.fontsize": 12,
                      "axes.spines.top": False, "axes.spines.right": False,
-                     "figure.facecolor": "white", "axes.axisbelow": True})
+                     "figure.facecolor": "white", "axes.facecolor": "white",
+                     "savefig.facecolor": "white", "savefig.transparent": False,
+                     "axes.axisbelow": True})
 BLUE, TEAL, ORANGE, GRAY = "#2865a8", "#008f83", "#c46b36", "#8795a6"
 
 with (DATA / "figure_values.csv").open(encoding="utf-8-sig", newline="") as f:
@@ -57,7 +61,7 @@ def canvas(title, xlab="", ylab=""):
 
 
 def save(f, name):
-    f.savefig(FIG / (name + ".png"), dpi=180)
+    f.savefig(FIG / (name + ".png"), dpi=180, facecolor="white", transparent=False)
     plt.close(f)
 
 
@@ -190,5 +194,5 @@ f,ax=canvas("거래량 2배 이상 급증 뒤 평균수익률","보유 기간","
 for g,label,color in [("full","전체",BLUE),("pharma","제약",ORANGE)]:
     h=[5,10,20]; ax.plot(h,[q4["2"][str(i)][g]["mean"] for i in h],marker="o",label=label,color=color)
 ax.set_xticks([5,10,20],["5일","10일","20일"]); ax.axhline(0,color=GRAY,lw=.8); ax.legend(frameon=False)
-save(f,"figA")
+save(f,"fig10_appendix")
 print("Generated 17 figures.")

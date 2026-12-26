@@ -1,0 +1,11 @@
+﻿저장 자료,파일명 또는 폴더,내용 및 저장 단위
+네이버 금융 원본,`/mnt/data/stock/YYYY-MM-DD/종목코드.html`,"수집 날짜·종목별 HTML. 591개 날짜 폴더 중 분석 후보 550일에서 HTML 2,237,156개 확인"
+KRX 전종목 시세,"`krx_20240327.csv`, `krx_20260902.csv`","두 기준일의 종목코드, 종목명, 시장구분, 종가, 거래량, 시가총액 등. 공통 1과 재무 5에 사용"
+KRX 부분 수집 복구 시세,`krx_YYYYMMDD.csv` 7개,표 3의 부분 수집일별 전종목 시세. 두 기준일 파일을 포함해 KRX CSV 총 9개
+종목 마스터,`step08g4_master_universe.csv`,"고유 종목코드 4,813개의 종목 유형 및 검증 결과. 보통주 2,586종목 선별에 사용"
+업종 연결표,[`volume_report_sectors.csv`](https://github.com/byj8815-netizen/stock_research/blob/main/preprocessing/sectors/volume_report_sectors.csv),"종목코드와 업종명. 보통주 2,569종목을 78개 업종에 연결"
+일별 추출 시세 및 품질표,"`daily_shards/YYYY-MM-DD.csv`, `collection_quality.csv`","날짜별 종목코드, 종가, 거래량, 실제 거래일, 유효 여부, 원본 경로와 수집일별 품질 정보"
+결측 복구본,"`recovered_7days.csv`, `krx_volume/`","7일 합계 16,653행(새로 복구한 관측 9,293건), 이를 반영한 550거래일의 공통 시세 패널"
+일별 재무 스냅샷,"`daily_financial/YYYY-MM-DD.csv.gz`, `daily_financial/YYYY-MM-DD.json`","수집일·종목·재무항목·연간/분기·회계기간·추정/실제 구분·원본값과 추출 기록. 전체 추출 행 수는 집계 기록이 없어 공개일 검토표 1,580건과 구분함"
+제약업종 공개일 및 공시 자료,"`pharma_158.csv`, `pharma_sector_calendar.csv`, `pharma_sector_dart_disclosures.csv`, `pharma_sector_preliminary_verified.csv`","제약업종 158종목 목록과 1,580개 종목·분기의 공개일 검토 결과, DART 공시 목록·원문 대조 결과"
+DART 재무제표 다운로드 자료,`dart_research_data/`의 연간·반기 ZIP 파일 10개,"2022~2025년 결산 및 2026년 반기의 재무상태표(BS)와 손익계산서(PL), 각각 5개 파일. 저PBR·ROE 및 재무자료 확인에 사용"
