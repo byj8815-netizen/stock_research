@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from recalculate import HERE, Inputs, archived_panel
+from recalculate import ROOT, Inputs, archived_panel
 
 
 TABLES = (
@@ -24,7 +24,7 @@ TABLES = (
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, action="append", required=True)
-    parser.add_argument("--output", type=Path, default=HERE / "repro_data")
+    parser.add_argument("--output", type=Path, default=ROOT / "data" / "processed" / "repro_data")
     args = parser.parse_args()
     dest = args.output.resolve()
     inputs = Inputs([p.resolve() for p in args.input])
@@ -45,7 +45,7 @@ def main():
             writer.writerows(rows)
     names = ["price_panel.npz", *tables, *snapshots]
     manifest = {
-        "description": "Numerical panel and event tables for additional_analysis/recalculate.py",
+        "description": "Numerical panel and event tables for code/additional_analysis/recalculate.py",
         "panel_shape": list(values.shape),
         "first_date": str(dates[0]),
         "last_date": str(dates[-1]),

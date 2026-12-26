@@ -15,7 +15,7 @@ from market import ranks, sectors, volume
 from financial import margins, earnings, forecasts, debt, pbr
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = HERE.parents[1]
 
 
 class Inputs:
@@ -96,12 +96,12 @@ def archived_panel(html):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", action="append", type=Path, default=[], help="입력 폴더. 여러 번 지정 가능")
-    parser.add_argument("--output", type=Path, default=HERE / "outputs")
+    parser.add_argument("--output", type=Path, default=ROOT / "outputs" / "additional_analysis")
     args = parser.parse_args()
     out = args.output.resolve()
     if out.is_relative_to(Path("/mnt/data/stock").resolve()):
         parser.error("원본 경로에는 저장할 수 없습니다.")
-    inputs = Inputs(args.input + [HERE / "repro_data", HERE / "data", ROOT / "preprocessing/sectors", ROOT / "reports"])
+    inputs = Inputs(args.input + [ROOT / "data" / "processed" / "repro_data", ROOT / "data" / "processed", HERE / "data", ROOT / "docs" / "presentations"])
     panel = Panel(inputs)
     results = {}
     for fn in [ranks, sectors, volume, margins, earnings, forecasts, debt, pbr]:

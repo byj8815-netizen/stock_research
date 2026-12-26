@@ -1,6 +1,6 @@
 # 1차 연구 코드 실행 안내
 
-2024-03-27~2026-09-02 코스피·코스닥 연구를 실행하는 방법이다. [1차 발표자료](https://byj8815-netizen.github.io/stock_research/reports/first_presentation_market_analysis.html)에서 결과를 먼저 볼 수 있다.
+2024-03-27~2026-09-02 코스피·코스닥 연구를 실행하는 방법이다. [1차 발표자료](https://byj8815-netizen.github.io/stock_research/docs/presentations/first_presentation_market_analysis.html)에서 결과를 먼저 볼 수 있다.
 
 ## 1. 실행 환경과 자료 준비
 
@@ -23,7 +23,7 @@ mkdir -p data/krx output
 | Q2 업종 수익률·Q4 거래량 | 복구 결과 폴더 `krx_volume/` | 안에 `collection_quality.csv`와 `daily_shards/YYYY-MM-DD.csv`가 있어야 한다. 기존에 복구한 자료가 있으면 그 폴더를 사용한다. |
 | Q3 업종 동조화 | Q2의 결과 폴더 | `sector_daily_returns_fixed.csv`와 업종 격차 관련 CSV가 같은 폴더에 있어야 한다. |
 
-[종목별 업종 연결표](../preprocessing/sectors/volume_report_sectors.csv)는 저장소에 포함돼 있다. 학교 서버 원본, 종목 마스터, 외부에서 받은 KRX CSV와 전체 일별 결과는 별도 입력이다. 초기 목록 조사부터 재현하려면 [전처리 안내에 적힌 서버 원본 스크립트](../preprocessing/README.md)도 필요하다.
+[종목별 업종 연결표](../data/processed/repro_data/volume_report_sectors.csv)는 저장소에 포함돼 있다. 학교 서버 원본, 종목 마스터, 외부에서 받은 KRX CSV와 전체 일별 결과는 별도 입력이다. 초기 목록 조사부터 재현하려면 [전처리 안내에 적힌 서버 원본 스크립트](../code/preprocessing/README.md)도 필요하다.
 
 ## 2. 공통 전처리
 
@@ -34,13 +34,13 @@ ARCHIVE=/mnt/data/stock
 MASTER="$PWD/data/master.csv"
 BASELINE="$PWD/output/baseline"
 
-python preprocessing/panel/stock_full_volume_research.py \
+python code/preprocessing/panel/stock_full_volume_research.py \
   --source "$ARCHIVE" --master "$MASTER" \
-  --parser preprocessing/quote_validation/step09a3_validate_html_extraction.py \
-  --helper preprocessing/quote_validation/step09b1_build_small_timeseries.py \
+  --parser code/preprocessing/quote_validation/step09a3_validate_html_extraction.py \
+  --helper code/preprocessing/quote_validation/step09b1_build_small_timeseries.py \
   --out-root "$PWD/output" --run-name baseline
 
-python preprocessing/recovery/stock_partial_audit.py \
+python code/preprocessing/recovery/stock_partial_audit.py \
   --root "$ARCHIVE" --shards "$BASELINE/daily_shards"
 ```
 
@@ -49,11 +49,11 @@ python preprocessing/recovery/stock_partial_audit.py \
 ```bash
 AUDIT="/실제/진단결과/missing_candidates.csv"
 
-python preprocessing/recovery/build_krx_recovery.py \
+python code/preprocessing/recovery/build_krx_recovery.py \
   --shard "$BASELINE/daily_shards/2024-11-22.csv" --audit "$AUDIT" \
   --krx data/krx/krx_20241122.csv --output output/pilot
 
-python preprocessing/recovery/build_krx_recovery_batch.py \
+python code/preprocessing/recovery/build_krx_recovery_batch.py \
   --input data/krx --shards "$BASELINE/daily_shards" \
   --audit "$AUDIT" --output output/batch
 ```
@@ -64,10 +64,10 @@ python preprocessing/recovery/build_krx_recovery_batch.py \
 PILOT="/실제/검증결과/recovered_20241122.csv"
 BATCH="/실제/recovery_batch_폴더"
 
-python preprocessing/recovery/merge_recovered_days.py \
+python code/preprocessing/recovery/merge_recovered_days.py \
   --pilot "$PILOT" --batch "$BATCH" --output output/recovered_7days.csv
 
-python preprocessing/panel/rerun_volume_with_recovery.py \
+python code/preprocessing/panel/rerun_volume_with_recovery.py \
   --baseline "$BASELINE" --recovery output/recovered_7days.csv
 ```
 
@@ -78,8 +78,8 @@ python preprocessing/panel/rerun_volume_with_recovery.py \
 Q1은 두 기준일의 KRX 자료만 준비하면 공통 전처리와 별개로 실행할 수 있다.
 
 ```bash
-python market_cap_analysis/analyze_market_cap_ranks.py --input data/krx --output output
-python market_cap_analysis/market_cap_endpoint_comparisons.py --input data/krx --output output
+python code/market_cap_analysis/analyze_market_cap_ranks.py --input data/krx --output output
+python code/market_cap_analysis/market_cap_endpoint_comparisons.py --input data/krx --output output
 ```
 
 - `market_cap_ranks_…/top30_changes.csv`에서 상위 30위 진입·잔류·이탈을, `sector_rank_movement.csv`에서 업종별 순위 이동을 확인한다.
@@ -90,15 +90,15 @@ python market_cap_analysis/market_cap_endpoint_comparisons.py --input data/krx -
 
 ```bash
 RECOVERED="/실제/volume_recovery_analysis_폴더/krx_volume"
-python inter_sector_return_analysis/analyze_sector_dispersion.py --input "$RECOVERED" --output output
+python code/inter_sector_return_analysis/analyze_sector_dispersion.py --input "$RECOVERED" --output output
 ```
 
 **Q2**는 마지막 줄에 `sector_return_dispersion.html`의 경로를 출력한다. Q3을 실행할 때는 이 HTML이 들어 있는 `sector_dispersion_…/` **폴더 경로**를 사용한다. HTML에는 업종별 누적 수익률과 수익률 격차가 나오고, 같은 폴더의 `sector_daily_returns_fixed.csv`에는 41개 고정 업종의 549거래일 일간 수익률이 저장된다.
 
 ```bash
 SECTOR_RESULT="/실제/sector_dispersion_폴더"
-python sector_comovement_analysis/analyze_sector_comovement.py --input "$SECTOR_RESULT"
-python volume_surge_and_price_movement_analysis/build_volume_price_report.py --input "$RECOVERED" --output output
+python code/sector_comovement_analysis/analyze_sector_comovement.py --input "$SECTOR_RESULT"
+python code/volume_surge_and_price_movement_analysis/build_volume_price_report.py --input "$RECOVERED" --output output
 ```
 
 - **Q3** 결과는 Q2 폴더 아래 `sector_comovement_…/`에 생긴다. `sector_gap_and_comovement.html`에서 업종 간 상관과 움직임을, `regime_summary.csv`에서 급변일과 보통 날의 집계를 확인한다.
@@ -114,4 +114,4 @@ python volume_surge_and_price_movement_analysis/build_volume_price_report.py --i
 | `Expected the verified 549 daily returns for 41 fixed sectors` | Q3의 입력으로 Q2가 출력한 폴더를 지정한다. |
 | `Combined row count` 또는 복구 건수 오류 | 7일의 날짜·종목 코드 중복, 시범 및 일괄 복구 파일, [복구 일지의 날짜별 건수](data_quality_log.md#복구-일지)를 대조한다. |
 
-분석 기준은 [정의 메모](research_definition_notes.md), 제외한 날과 복구 내역은 [자료 결함 처리 기록](data_quality_log.md), 재무제표 연구 실행법은 [재무제표 연구 안내](../q05_q09_financial/README.md)에 있다.
+분석 기준은 [정의 메모](research_definition_notes.md), 제외한 날과 복구 내역은 [자료 결함 처리 기록](data_quality_log.md), 재무제표 연구 실행법은 [재무제표 연구 안내](../code/q05_q09_financial/README.md)에 있다.

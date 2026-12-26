@@ -9,7 +9,7 @@ OUT = ROOT / "outputs" / "final"
 NAMES = ["fig01_1", "fig01_2", "fig02_1", "fig02_2", "fig02_3", "fig03_1",
          "fig03_2", "fig04_1", "fig04_2", "fig05", "fig06", "fig07_1",
          "fig07_2", "fig08", "fig09_1", "fig09_2", "fig10_appendix"]
-subprocess.run([sys.executable, str(ROOT / "additional_analysis" / "verify.py"),
+subprocess.run([sys.executable, str(ROOT / "code" / "additional_analysis" / "verify.py"),
                 str(OUT / "recalculated.json")], check=True)
 for name in NAMES:
     path = ROOT / "figures" / (name + ".png")

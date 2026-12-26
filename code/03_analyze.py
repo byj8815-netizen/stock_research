@@ -6,14 +6,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "processed"
 OUT = ROOT / "outputs" / "final"
-sys.path.insert(0, str(ROOT / "additional_analysis"))
+sys.path.insert(0, str(ROOT / "code" / "additional_analysis"))
 from recalculate import Inputs, Panel
 from market import ranks, sectors, volume
 from financial import margins, earnings, forecasts, debt, pbr
 
 
 if __name__ == "__main__":
-    inputs = Inputs([OUT, DATA, ROOT / "reports"])
+    inputs = Inputs([OUT, DATA, ROOT / "docs" / "presentations"])
     panel = Panel(inputs)
     results = {}
     for fn in (ranks, sectors, volume, margins, earnings, forecasts, debt, pbr):

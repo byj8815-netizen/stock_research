@@ -16,7 +16,7 @@ DATA = ROOT / "data" / "processed"
 OUT = ROOT / "outputs" / "final"
 FIG = ROOT / "figures"
 FIG.mkdir(exist_ok=True)
-sys.path.insert(0, str(ROOT / "additional_analysis"))
+sys.path.insert(0, str(ROOT / "code" / "additional_analysis"))
 from recalculate import Panel, Inputs
 from market import ranks
 

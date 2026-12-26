@@ -1,6 +1,6 @@
 # 전처리와 공통 입력
 
-학교 서버의 원본 HTML을 읽어 1차 발표에 사용할 시세와 종목 정보를 준비한 코드다. 아래 순서로 각 단계의 입력과 산출물을 확인할 수 있다. 실행 명령은 [실행 안내](../docs/run_market_research.md)에 정리했다.
+학교 서버의 원본 HTML을 읽어 1차 발표에 사용할 시세와 종목 정보를 준비한 코드다. 아래 순서로 각 단계의 입력과 산출물을 확인할 수 있다. 실행 명령은 [실행 안내](../../docs/run_market_research.md)에 정리했다.
 
 | 단계 | 코드 위치 | 입력과 산출물 |
 |---|---|---|
@@ -20,4 +20,4 @@
 - 거래일 확인 · `check_trading_dates.py`, `prepare_trading_dates.py`, `visualize_trading_date_check.py`
 - 종목 유형 초기 검증 · `step08_classify_instruments.py`, `step08b_official_reconciliation.py`, `step08c_cross_validate.py`
 
-결측 복구 건수와 제외 기준은 [자료 결함 처리 기록](../docs/data_quality_log.md)에 있다. Q1의 두 기준일 KRX 시가총액은 별도 입력이며, Q3은 Q2가 만든 업종별 일간 수익률을 사용한다.
+결측 복구 건수와 제외 기준은 [자료 결함 처리 기록](../../docs/data_quality_log.md)에 있다. Q1의 두 기준일 KRX 시가총액은 별도 입력이며, Q3은 Q2가 만든 업종별 일간 수익률을 사용한다.

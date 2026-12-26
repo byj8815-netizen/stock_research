@@ -47,7 +47,7 @@
 
 고유 종목코드 4,813개는 분석 후보 550일에 한 번이라도 등장한 코드를 중복 없이 센 값이다. 하루 평균 상장 종목 수와는 구분된다. 이 중 보통주로 확인한 2,586종목을 시세 분석 대상으로 삼았고, 2,569종목(99.34%)에 업종을 연결했다. 업종 연결표의 78개 업종 가운데 수익률을 구한 549일 모두 유효 종목이 5개 이상인 41개 업종을 격차와 동조화 분석에 사용했다. KRX 시가총액 순위는 우선주도 포함해 별도로 집계했다.
 
-집계 근거는 서버의 7단계 HTML 목록 작성 기록(build_stock_inventory_v2.py), 8-G 종목 선별 기록, [종목별 업종 연결표](../preprocessing/sectors/volume_report_sectors.csv)다.
+집계 근거는 서버의 7단계 HTML 목록 작성 기록(build_stock_inventory_v2.py), 8-G 종목 선별 기록, [종목별 업종 연결표](../data/processed/repro_data/volume_report_sectors.csv)다.
 
 분기 자료는 2024년 1분기부터 2026년 2분기까지다. 시작 시점의 수익성과 장부자본을 구할 때는 2022·2023년 결산 자료까지 거슬러 올라갔다. 서버의 종목별 업종 연결표를 기간 전체에 고정했다. 중간에 업종이 바뀐 이력은 반영하지 못했다. 별도 선정한 제약·바이오 20종목은 보조 비교에만 사용했다.
 
@@ -133,7 +133,7 @@ $$
 
 [아홉 질문의 결과 파일명·저장 내용 CSV](../data/processed/report_tables/table_05.csv)
 
-위 목록은 확인한 자료 사본과 분석 코드에서 지정한 저장 파일명에 근거해 작성했다. [GitHub 연구 저장소](https://github.com/byj8815-netizen/stock_research)에는 전처리·분석 코드, 업종 연결표와 발표 HTML을 정리했다. 전체 원본 HTML, KRX 다운로드 CSV, 종목 마스터, 전체 일별 시세와 재무 스냅샷 및 개별 분석 산출물은 학교 서버 또는 별도 작업 폴더에 보관한 자료를 사용한다. 따라서 GitHub에서 원본부터 재실행하려면 해당 자료를 함께 준비해야 한다. 입력 위치와 저장 구조는 [1차 연구 실행 안내](../docs/run_market_research.md)와 [재무 연구 실행 안내](../q05_q09_financial/README.md)에 정리돼 있다.
+위 목록은 확인한 자료 사본과 분석 코드에서 지정한 저장 파일명에 근거해 작성했다. [GitHub 연구 저장소](https://github.com/byj8815-netizen/stock_research)에는 전처리·분석 코드, 업종 연결표와 발표 HTML을 정리했다. 전체 원본 HTML, KRX 다운로드 CSV, 종목 마스터, 전체 일별 시세와 재무 스냅샷 및 개별 분석 산출물은 학교 서버 또는 별도 작업 폴더에 보관한 자료를 사용한다. 따라서 GitHub에서 원본부터 재실행하려면 해당 자료를 함께 준비해야 한다. 입력 위치와 저장 구조는 [1차 연구 실행 안내](../docs/run_market_research.md)와 [재무 연구 실행 안내](../code/q05_q09_financial/README.md)에 정리돼 있다.
 
 ## 시장 분석
 
@@ -1640,7 +1640,7 @@ $`0`$은 2024년 3월 27일, $`1`$은 2026년 9월 2일이다. $`I_i`$는 시작
 
 ### 자료와 발표 이후 검토
 
-[분석 저장소](https://github.com/byj8815-netizen/stock_research) · [1차 발표](https://byj8815-netizen.github.io/stock_research/reports/first_presentation_market_analysis.html) · [2차 발표](https://byj8815-netizen.github.io/stock_research/reports/second_presentation_pharma_financials.html)
+[분석 저장소](https://github.com/byj8815-netizen/stock_research) · [1차 발표](https://byj8815-netizen.github.io/stock_research/docs/presentations/first_presentation_market_analysis.html) · [2차 발표](https://byj8815-netizen.github.io/stock_research/docs/presentations/second_presentation_pharma_financials.html)
 
 시가총액 순위는 KRX 두 기준일 파일을 종목코드로 연결해 다시 정렬했다. 공통 2~4는 저장된 시세 패널로 제약업종을 별도 집계했고, 재무 2는 공시일과 실적 표 반영일을 대조한 뒤 재무 3의 추정치로 결과를 교차 확인했다.
 
@@ -1846,14 +1846,14 @@ $`0`$은 2024년 3월 27일, $`1`$은 2026년 9월 2일이다. $`I_i`$는 시작
 
 | 그림 | 원 분석 코드 | 그림에 사용한 값 |
 |---|---|---|
-| 1-1·1-2 | [원 분석 1](../market_cap_analysis/analyze_market_cap_ranks.py) | 잔류·이탈 수, 업종별 시총 비중 |
-| 2-1~2-3 | [원 분석 2](../inter_sector_return_analysis/analyze_sector_dispersion.py) | 구간 평균과 업종별 집계 |
-| 3-1·3-2 | [원 분석 3](../sector_comovement_analysis/analyze_sector_comovement.py) | 상황별 평균, 60일 이동상관 재계산값 |
-| 4-1·4-2 | [원 분석 4](../volume_surge_and_price_movement_analysis/build_volume_price_report.py) | 급증 배율과 기준 거래량별 결과 |
-| 5 | [원 분석 5](../q05_q09_financial/pharma_analysis/recalculate_margin_summary.py) | 이익률별 수익률 집계 |
-| 6 | [원 분석 6](../q05_q09_financial/pharma_analysis/analyze_pharma20_official_events.py) | 직접 발표 비교표의 일곱 시점 |
-| 7-1·7-2 | [원 분석 7](../q05_q09_financial/pharma_analysis/analyze_pharma20_forecasts.py) | 추정 오차의 부호와 사분위수 |
-| 8 | [원 분석 8](../q05_q09_financial/pharma_analysis/analyze_pharma_sector_debt_verified.py) | 733건의 변동성 중앙값과 순위 상관 |
+| 1-1·1-2 | [원 분석 1](../code/market_cap_analysis/analyze_market_cap_ranks.py) | 잔류·이탈 수, 업종별 시총 비중 |
+| 2-1~2-3 | [원 분석 2](../code/inter_sector_return_analysis/analyze_sector_dispersion.py) | 구간 평균과 업종별 집계 |
+| 3-1·3-2 | [원 분석 3](../code/sector_comovement_analysis/analyze_sector_comovement.py) | 상황별 평균, 60일 이동상관 재계산값 |
+| 4-1·4-2 | [원 분석 4](../code/volume_surge_and_price_movement_analysis/build_volume_price_report.py) | 급증 배율과 기준 거래량별 결과 |
+| 5 | [원 분석 5](../code/q05_q09_financial/pharma_analysis/recalculate_margin_summary.py) | 이익률별 수익률 집계 |
+| 6 | [원 분석 6](../code/q05_q09_financial/pharma_analysis/analyze_pharma20_official_events.py) | 직접 발표 비교표의 일곱 시점 |
+| 7-1·7-2 | [원 분석 7](../code/q05_q09_financial/pharma_analysis/analyze_pharma20_forecasts.py) | 추정 오차의 부호와 사분위수 |
+| 8 | [원 분석 8](../code/q05_q09_financial/pharma_analysis/analyze_pharma_sector_debt_verified.py) | 733건의 변동성 중앙값과 순위 상관 |
 | 9-1·9-2 | [원 분석 9](../data/processed/pharma_sector_low_pbr_results.csv) | 종목별 PBR·ROE·수익률 |
 
 </details>
@@ -1862,7 +1862,7 @@ $`0`$은 2024년 3월 27일, $`1`$은 2026년 9월 2일이다. $`I_i`$는 시작
 
 그림 1~9는 본문에 포함된 PNG 16개와 접이식 수치표로 구성했다. 그림 3-2의 선과 이동 상관의 범위 및 초반·후반 평균은 정제 시세 패널에서 다시 계산했다. 부록 그림 10은 본문 표의 여섯 수치로 작성했다.
 
-[시장 연구 실행 안내](../docs/run_market_research.md)와 [제약업종 연구 실행 안내](../q05_q09_financial/README.md)에 원자료 경로와 분석 순서가 있다. 원본 HTML은 별도 입력 자료다. 제출본의 정제 데이터와 그림 대응표는 [README](../README.md#그림-코드-데이터-대응표)에 있으며, 번호순 실행으로 17개 그림을 다시 생성한다. 저장된 발표 집계표를 사용한 그림 2-3·4-2·5·6·7-1·7-2·8은 그 집계값으로 재현하며 원자료부터 재계산하는 것과 구분한다. 본문 수치표는 그림을 표시하지 않는 환경에서도 읽을 수 있다.
+[시장 연구 실행 안내](../docs/run_market_research.md)와 [제약업종 연구 실행 안내](../code/q05_q09_financial/README.md)에 원자료 경로와 분석 순서가 있다. 원본 HTML은 별도 입력 자료다. 제출본의 정제 데이터와 그림 대응표는 [README](../README.md#그림-코드-데이터-대응표)에 있으며, 번호순 실행으로 17개 그림을 다시 생성한다. 저장된 발표 집계표를 사용한 그림 2-3·4-2·5·6·7-1·7-2·8은 그 집계값으로 재현하며 원자료부터 재계산하는 것과 구분한다. 본문 수치표는 그림을 표시하지 않는 환경에서도 읽을 수 있다.
 
 ### 민감도 분석의 계산 근거
 

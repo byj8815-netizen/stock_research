@@ -33,7 +33,7 @@ EXPECTED = {
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("file", nargs="?", type=Path,
-                        default=Path(__file__).parent / "outputs/recalculated.json")
+                        default=Path(__file__).resolve().parents[2] / "outputs" / "additional_analysis" / "recalculated.json")
     result = json.loads(parser.parse_args().file.read_text(encoding="utf-8"))
     errors = []
     for path, target in EXPECTED.items():

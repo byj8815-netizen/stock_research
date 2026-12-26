@@ -7,7 +7,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "processed"
 OUT = ROOT / "outputs" / "final"
-sys.path.insert(0, str(ROOT / "additional_analysis"))
+sys.path.insert(0, str(ROOT / "code" / "additional_analysis"))
 from recalculate import Panel, Inputs
 
 

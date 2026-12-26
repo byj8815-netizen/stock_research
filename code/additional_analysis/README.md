@@ -1,6 +1,6 @@
 # 최종 보고서 추가 분석
 
-발표 때 만든 시세 패널과 검토를 마친 사건별 CSV에서 출발한다. 원본 HTML 수집 및 정제는 [기존 분석 과정](../README.md)을 따른다. 이 폴더의 스크립트는 입력을 읽기 전용으로 열고 결과를 별도 파일에 저장한다.
+발표 때 만든 시세 패널과 검토를 마친 사건별 CSV에서 출발한다. 원본 HTML 수집 및 정제는 [기존 분석 과정](../../README.md)을 따른다. 이 폴더의 스크립트는 입력을 읽기 전용으로 열고 결과를 별도 파일에 저장한다.
 
 ## 실행
 
@@ -8,15 +8,15 @@ Python 3.10 이상과 NumPy가 필요하다. 저장소 최상위에서 아래 �
 
 ```bash
 python3 -m pip install numpy
-python3 additional_analysis/recalculate.py
-python3 additional_analysis/verify.py
+python3 code/additional_analysis/recalculate.py
+python3 code/additional_analysis/verify.py
 ```
 
-추가 분석용 입력 10개를 `additional_analysis/repro_data/`에 정리했다. 이 폴더까지 함께 내려받으면 위 명령만으로 추가 분석을 실행할 수 있다. 학교 서버 접속이나 개인 PC의 파일 경로는 필요하지 않다. 별도의 입력을 쓰려면 `--input`으로 파일이 있는 폴더를 지정한다. 여러 폴더를 지정하면 먼저 적은 폴더의 동명 파일을 사용한다. 아래는 원래 입력으로 재실행하는 PowerShell 예시다.
+추가 분석용 입력 10개를 `data/processed/repro_data/`에 정리했다. 이 폴더까지 함께 내려받으면 위 명령만으로 추가 분석을 실행할 수 있다. 학교 서버 접속이나 개인 PC의 파일 경로는 필요하지 않다. 별도의 입력을 쓰려면 `--input`으로 파일이 있는 폴더를 지정한다. 여러 폴더를 지정하면 먼저 적은 폴더의 동명 파일을 사용한다. 아래는 원래 입력으로 재실행하는 PowerShell 예시다.
 
 ```powershell
-python additional_analysis/recalculate.py --input "$HOME/Downloads" --input ..
-python additional_analysis/verify.py
+python code/additional_analysis/recalculate.py --input "$HOME/Downloads" --input ..
+python code/additional_analysis/verify.py
 ```
 
 | 입력 | 용도 |
@@ -28,13 +28,13 @@ python additional_analysis/verify.py
 | `pharma_sector_calendar.csv`, `q2_event_audit.csv`, `forecast_events.csv` | 공시 시각, 실적 표 변경일, 발표 전 추정치와 실제 영업이익 |
 | `pharma_sector_low_pbr_results.csv` | 종목별 PBR, ROE, 검토 후 수익률 |
 
-두 기준일 KRX 파일 외의 CSV는 UTF-8이다. [업종표](../preprocessing/sectors/volume_report_sectors.csv)와 [2차 발표 자료](../reports/second_presentation_pharma_financials.html)는 저장소에서 자동으로 읽는다. 실행 결과는 Git에 포함하지 않는다. `repro_data/manifest.json`에는 각 파일의 크기와 SHA-256, 변환 전 입력의 SHA-256을 기록했다. 원래 입력으로 만든 결과와 이 묶음으로 만든 Q1–Q9 결과가 모두 동일한지 확인했다.
+두 기준일 KRX 파일 외의 CSV는 UTF-8이다. [업종표](../../data/processed/repro_data/volume_report_sectors.csv)와 [2차 발표 자료](../../docs/presentations/second_presentation_pharma_financials.html)는 저장소에서 자동으로 읽는다. 실행 결과는 Git에 포함하지 않는다. `data/processed/repro_data/manifest.json`에는 각 파일의 크기와 SHA-256, 변환 전 입력의 SHA-256을 기록했다. 원래 입력으로 만든 결과와 이 묶음으로 만든 Q1–Q9 결과가 모두 동일한지 확인했다.
 
 [데이터 묶음 생성 코드](prepare_repro_data.py)는 원래의 `volume_price_lead_lag.html`과 CSV가 있을 때 묶음을 다시 생성할 수 있도록 남겼다. 원본 수집 HTML과 학교 서버의 수집 기록은 포함하지 않는다. 데이터 제공처 또는 수업의 외부 공개 조건을 확인한 후 저장소에 게시한다.
 
 ## 결과 확인
 
-[실행 코드](recalculate.py)가 `outputs/recalculated.json`에 Q1–Q9 결과와 입력별 SHA-256을 기록한다. 수익률과 변동성은 %, 차이는 %p, 상관은 계수, 영업이익 오차는 억 원 단위다. [검증 코드](verify.py)는 보고서 기준값과 59개 항목을 대조한다. 표본 수는 그대로 비교하고 소수는 표시 자릿수에 맞춰 반올림한다. 다른 출력 폴더를 쓰려면 실행할 때 `--output 폴더명`을 붙이고 검증할 때 해당 JSON 경로를 인수로 준다.
+[실행 코드](recalculate.py)가 `outputs/additional_analysis/recalculated.json`에 Q1–Q9 결과와 입력별 SHA-256을 기록한다. 수익률과 변동성은 %, 차이는 %p, 상관은 계수, 영업이익 오차는 억 원 단위다. [검증 코드](verify.py)는 보고서 기준값과 59개 항목을 대조한다. 표본 수는 그대로 비교하고 소수는 표시 자릿수에 맞춰 반올림한다. 다른 출력 폴더를 쓰려면 실행할 때 `--output 폴더명`을 붙이고 검증할 때 해당 JSON 경로를 인수로 준다.
 
 | 결과 키 | [시장 분석](market.py) 및 [재무 분석](financial.py)에서 다시 계산한 내용 |
 | --- | --- |
@@ -55,7 +55,7 @@ Q6의 `beat`와 `miss`는 발표 전 10일부터 이후 10일까지 순서대로
 학교 서버에서만 아래 명령으로 원본 날짜 폴더와 수집 기록을 점검할 수 있다.
 
 ```bash
-python3 additional_analysis/check_july_2025.py
+python3 code/additional_analysis/check_july_2025.py
 ```
 
 7월 2~31일 폴더 부재가 확인됐고 누락 원인은 확인되지 않았다. `full`은 7월 1일과 8월 1일을 연결한다. `omit_gap`은 Q2·Q3에서 그 구간의 수익률 하나를, Q4에서 직전 20일부터 측정 종료일까지 공백을 지나는 사건을, Q6에서 전후 10일이 공백을 지나는 사건을 뺀다. 누락 시세를 보간하지 않는다.

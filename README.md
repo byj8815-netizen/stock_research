@@ -25,7 +25,9 @@
 - `data/processed/`: 분석용 정제 CSV와 압축 시세 패널
 - `figures/`: 최종 보고서의 번호별 그림 17개
 - `docs/ai_log.md`: AI 사용 기록
-- 기존 `preprocessing/`, 질문별 분석 폴더, `additional_analysis/`, `reports/`: 원자료 추출 및 분석 과정, 발표 결과, 재계산 모듈을 보존한 기록
+- `code/` 하위 폴더: 원자료 추출·전처리, 질문별 기존 분석 코드, 재계산 모듈.
+- `docs/presentations/`: 기존 발표 HTML과 연구 기록.
+- `requirements.txt`, `.gitignore`: 실행 패키지와 원자료·개인 설정 제외 규칙.
 
 ## 실행 방법
 
@@ -47,7 +49,7 @@ python code/06_check_report_format.py
 
 ### 원자료 경로로 실행할 경우
 
-학교 서버의 원본 HTML은 공개 저장소에 넣지 않았다. 정제 자료 기반의 위 실행에는 서버 연결이 필요 없다. 원본부터 다시 분석하려면 원자료 접근 권한과 별도 추출·복구 자료가 필요하다. 예를 들어 Linux에서는 `export STOCK_RAW_ROOT=/mnt/data/stock`으로 원자료 경로를 지정하고 [시장 원본 추출 실행 안내](docs/run_market_research.md), [재무 분석 실행 안내](q05_q09_financial/README.md)의 각 스크립트 인자에 해당 경로를 전달한다. 원자료는 읽기 전용이며, 로그와 결과는 별도 경로에 쓴다.
+학교 서버의 원본 HTML은 공개 저장소에 넣지 않았다. 정제 자료 기반의 위 실행에는 서버 연결이 필요 없다. 원본부터 다시 분석하려면 원자료 접근 권한과 별도 추출·복구 자료가 필요하다. 예를 들어 Linux에서는 `export STOCK_RAW_ROOT=/mnt/data/stock`으로 원자료 경로를 지정하고 [시장 원본 추출 실행 안내](docs/run_market_research.md), [재무 분석 실행 안내](code/q05_q09_financial/README.md)의 각 스크립트 인자에 해당 경로를 전달한다. 원자료는 읽기 전용이며, 로그와 결과는 별도 경로에 쓴다.
 
 ### 재현 범위와 자료 형식
 
@@ -73,6 +75,6 @@ python code/06_check_report_format.py
 | 5 | [fig05.png](figures/fig05.png) | `04_figures.py` | figure_values.csv; margin_events.csv, pharma_sector_margin_gap_review.csv, pharma_sector_margin_price_recovered_windows.csv | 그림은 발표 집계, 추가 분석은 재계산 |
 | 6 | [fig06.png](figures/fig06.png) | `04_figures.py` | figure_values.csv; forecast_events.csv, pharma_sector_calendar.csv, q2_event_audit.csv, price_panel.csv.gz | 그림은 발표 집계, 연결 표본 재계산 |
 | 7-1·7-2 | [fig07_1.png](figures/fig07_1.png), [fig07_2.png](figures/fig07_2.png) | `04_figures.py` | figure_values.csv; forecast_events.csv | 저장된 집계와 추정오차 검증 |
-| 8 | [fig08.png](figures/fig08.png) | `04_figures.py` | figure_values.csv; reports/second_presentation_pharma_financials.html, price_panel.csv.gz | 733건 발표 집계 / 부분 민감도 재계산 |
+| 8 | [fig08.png](figures/fig08.png) | `04_figures.py` | figure_values.csv; docs/presentations/second_presentation_pharma_financials.html, price_panel.csv.gz | 733건 발표 집계 / 부분 민감도 재계산 |
 | 9-1·9-2 | [fig09_1.png](figures/fig09_1.png), [fig09_2.png](figures/fig09_2.png) | `04_figures.py` | figure_values.csv; pharma_sector_low_pbr_results.csv | 시작·종료 집계 및 종목별 분포 |
 | 10 (부록) | [fig10_appendix.png](figures/fig10_appendix.png) | `04_figures.py` | price_panel.csv.gz | 재계산 |

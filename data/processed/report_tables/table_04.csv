@@ -3,7 +3,7 @@
 KRX 전종목 시세,"`krx_20240327.csv`, `krx_20260902.csv`","두 기준일의 종목코드, 종목명, 시장구분, 종가, 거래량, 시가총액 등. 공통 1과 재무 5에 사용"
 KRX 부분 수집 복구 시세,`krx_YYYYMMDD.csv` 7개,표 3의 부분 수집일별 전종목 시세. 두 기준일 파일을 포함해 KRX CSV 총 9개
 종목 마스터,`step08g4_master_universe.csv`,"고유 종목코드 4,813개의 종목 유형 및 검증 결과. 보통주 2,586종목 선별에 사용"
-업종 연결표,[`volume_report_sectors.csv`](https://github.com/byj8815-netizen/stock_research/blob/main/preprocessing/sectors/volume_report_sectors.csv),"종목코드와 업종명. 보통주 2,569종목을 78개 업종에 연결"
+업종 연결표,[`volume_report_sectors.csv`](https://github.com/byj8815-netizen/stock_research/blob/main/data/processed/repro_data/volume_report_sectors.csv),"종목코드와 업종명. 보통주 2,569종목을 78개 업종에 연결"
 일별 추출 시세 및 품질표,"`daily_shards/YYYY-MM-DD.csv`, `collection_quality.csv`","날짜별 종목코드, 종가, 거래량, 실제 거래일, 유효 여부, 원본 경로와 수집일별 품질 정보"
 결측 복구본,"`recovered_7days.csv`, `krx_volume/`","7일 합계 16,653행(새로 복구한 관측 9,293건), 이를 반영한 550거래일의 공통 시세 패널"
 일별 재무 스냅샷,"`daily_financial/YYYY-MM-DD.csv.gz`, `daily_financial/YYYY-MM-DD.json`","수집일·종목·재무항목·연간/분기·회계기간·추정/실제 구분·원본값과 추출 기록. 전체 추출 행 수는 집계 기록이 없어 공개일 검토표 1,580건과 구분함"
