@@ -32,7 +32,7 @@ else:
             break
     else:
         raise SystemExit("Install a Korean font (e.g. fonts-noto-cjk) or set STOCK_FONT.")
-plt.rcParams.update({"axes.unicode_minus": False, "font.size": 11,
+plt.rcParams.update({"axes.unicode_minus": False, "font.size": 12,
                      "axes.spines.top": False, "axes.spines.right": False,
                      "figure.facecolor": "white", "axes.axisbelow": True})
 BLUE, TEAL, ORANGE, GRAY = "#2865a8", "#008f83", "#c46b36", "#8795a6"
