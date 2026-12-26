@@ -6,5 +6,5 @@
 5,recalculate_margin_summary.py,이익률별 수익률 집계
 6,analyze_pharma20_official_events.py,직접 발표 비교표의 일곱 시점
 7-1·7-2,analyze_pharma20_forecasts.py,추정 오차의 부호와 사분위수
-8,analyze_pharma_sector_debt_verified.py,733건의 변동성 중앙값과 순위상관
+8,analyze_pharma_sector_debt_verified.py,733건의 변동성 중앙값과 순위 상관
 9-1·9-2,제약업종 저PBR 검토표,종목별 PBR·ROE·수익률
